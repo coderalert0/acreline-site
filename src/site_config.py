@@ -39,14 +39,14 @@ CATEGORY = "UtilitiesApplication"
 FEATURE_LIST = ["A-B and heading lines", "Lines along a field edge", "Lightbar with distance off the line", "Spoken guidance",
                 "Worked ground and overlap on the map", "Field-edge and flag warnings", "Field boundaries: draw, drive or import KML, Shapefile, GeoJSON",
                 "Job records with products, rates, applicator and weather", "What overlap cost in product",
-                "Stand-still GPS check", "Offline aerial photos (lower 48 states)", "iPhone-to-iPad relay",
+                "Stand-still GPS check", "Line up the GPS with a known spot", "Offline aerial photos (lower 48 states)", "iPhone-to-iPad relay",
                 "Curves and pivot circles (Pro)", "Bluetooth and Wi-Fi RTK receivers with NTRIP (Pro)",
                 "PDF, CSV, GPX and KML export (Pro)", "Unlimited acres (Pro)"]
 OFFERS = [("Acreline (free, jobs up to 5 acres)", "0"), ("Acreline Pro, monthly", "12.99"), ("Acreline Pro, yearly", "79.99")]
 FACTS = [
     "Free, with no account: A-B and heading lines and lines along a field's edge, the lightbar and spoken guidance, worked ground and overlap on the map, field-edge and flag warnings, unlimited fields (drawn, driven or imported), job records with products, rates, applicator and weather, the stand-still GPS check, offline aerial photos, the iPhone-to-iPad relay and the demo tractor, for jobs up to 5 acres each.",
     "Acreline Pro costs $12.99 a month or $79.99 a year (new subscribers get a 1-week free trial on the yearly plan), in the US. It adds unlimited acres, curves and pivot circles, external GPS and RTK receivers over Bluetooth or Wi-Fi with NTRIP corrections, and PDF, CSV, GPX and KML export of records, fields and lines.",
-    "Accuracy: a phone's own GPS is good to about 10 ft (3 m), fine for spreading, mowing and pasture spraying. RTK receivers with corrections give about 1 inch. The fix badge and Receiver › Check the GPS (30 seconds parked: how far the position wanders and drifts) say what the position is good for on the implement's width.",
+    "Accuracy: a phone's own GPS is good to about 10 ft (3 m), fine for spreading, mowing and pasture spraying. RTK receivers with corrections give about 1 inch. The fix badge and Receiver › Check the GPS (30 seconds parked: how far the position wanders and drifts) say what the position is good for on the implement's width. Line up GPS (parked on a flag at a known spot) takes the day's GPS error off every position, so fields, lines and flags from another day line up again.",
     "Records: each job keeps the map of worked ground, covered and overlap area, distance, working time, products with EPA registration numbers and rates, the applicator and the weather. With a product's price entered, the record shows what the product put down twice on overlap cost.",
     "Field files: imports KML, KMZ, Shapefile, GeoJSON and GPX boundaries (including exports from John Deere Operations Center and Climate FieldView), and Shapefile and ISOXML prescriptions.",
     "Offline: guidance, recording and records work with no signal. In the lower 48 states a field's USDA aerial photo (NAIP, about 60 cm a pixel) can be saved for offline use.",
