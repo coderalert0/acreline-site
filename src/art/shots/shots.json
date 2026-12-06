@@ -1,0 +1,8 @@
+[
+  {"file": "1-guidance.png", "title": "Guidance", "caption": "The lightbar shows which way to steer and how far off the line you are, with worked ground painted under the implement.", "alt": "Acreline's run screen: a lightbar reading 7 inches left above a satellite map with the guidance line, the worked strip and the tractor"},
+  {"file": "2-lightbar.png", "title": "Lightbar only", "caption": "The whole screen as a lightbar, for a phone mounted further away or bright sun.", "alt": "A full-screen lightbar with lit segments and 25 inches in large type"},
+  {"file": "3-lines.png", "title": "Lines", "caption": "A-B, A + heading, curves that every pass follows, and pivot circles.", "alt": "The guidance line sheet with A-B line, A + heading, Curve and Pivot circles"},
+  {"file": "4-record.png", "title": "Records", "caption": "Each job's map, worked and overlap area, distance, time and products.", "alt": "A job record with its map of worked ground and a summary of field, job, implement, worked area and overlap"},
+  {"file": "5-field.png", "title": "Fields", "caption": "Tap each corner on the map, drive the edge, or import a file.", "alt": "Drawing a new field on a satellite map, with a search box for places and coordinates"},
+  {"file": "6-receiver.png", "title": "Receivers", "caption": "The phone's GPS, RTK receivers over Bluetooth or Wi-Fi, and a check of what your GPS is good for.", "alt": "The Receiver screen listing position sources, the current fix, accuracy, satellites and update rate"}
+]

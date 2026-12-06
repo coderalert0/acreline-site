@@ -1,0 +1,172 @@
+# Acreline
+
+> Acreline turns an iPhone or iPad in the cab into tractor GPS guidance: A-B, heading, curve and pivot lines, a lightbar that shows how far off the line you are, worked ground and overlap painted on the map, warnings before field edges and flagged rocks, and job records with products and rates. It works with the phone's own GPS and with RTK receivers over Bluetooth or Wi-Fi with NTRIP corrections. There's no account, and fields and records stay on the device.
+
+Acreline is a guidance aid: the driver stays in charge of the machine. Spray records are kept for you to check against the rules that apply to you. Acreline isn't affiliated with Apple, John Deere, Climate FieldView or the USDA. Checked on December 6, 2026. Source: https://coderalert0.github.io/acreline-site/
+
+## Key facts
+
+- Free, with no account: A-B and heading lines and lines along a field's edge, the lightbar and spoken guidance, worked ground and overlap on the map, field-edge and flag warnings, unlimited fields (drawn, driven or imported), job records with products, rates, applicator and weather, the stand-still GPS check, offline aerial photos, the iPhone-to-iPad relay and the demo tractor, for jobs up to 5 acres each.
+- Acreline Pro costs $12.99 a month or $79.99 a year (new subscribers get a 1-week free trial on the yearly plan), in the US. It adds unlimited acres, curves and pivot circles, external GPS and RTK receivers over Bluetooth or Wi-Fi with NTRIP corrections, and PDF, CSV, GPX and KML export of records, fields and lines.
+- Accuracy: a phone's own GPS is good to about 10 ft (3 m), fine for spreading, mowing and pasture spraying. RTK receivers with corrections give about 1 inch. The fix badge and Receiver › Check the GPS (30 seconds parked: how far the position wanders and drifts) say what the position is good for on the implement's width.
+- Records: each job keeps the map of worked ground, covered and overlap area, distance, working time, products with EPA registration numbers and rates, the applicator and the weather. With a product's price entered, the record shows what the product put down twice on overlap cost.
+- Field files: imports KML, KMZ, Shapefile, GeoJSON and GPX boundaries (including exports from John Deere Operations Center and Climate FieldView), and Shapefile and ISOXML prescriptions.
+- Offline: guidance, recording and records work with no signal. In the lower 48 states a field's USDA aerial photo (NAIP, about 60 cm a pixel) can be saved for offline use.
+- Privacy: no account, no server of ours, no analytics, no advertising and no third-party code. Positions, fields and records are processed and stored on the device. The map and place search are Apple Maps; a saved aerial photo is requested from the US Geological Survey for the field's area; a correction service you set up receives your position when it needs it to send corrections.
+- Hands-free: Siri, Shortcuts and the Action button can start and pause work and drop a flag. A Live Activity shows the job on the Lock Screen.
+- Runs on iPhone and iPad with iOS 17 or later, in English, Spanish, Brazilian Portuguese, French, German, Italian and Polish. Coming soon to the App Store (not yet available). This site describes the app and its planned prices.
+- Support: email, answered by a person. Email support in Settings fills in the app version, the device and the position source.
+
+## Questions and answers
+
+### Is Acreline free?
+
+Yes, for jobs up to 5 acres each: A-B and heading lines, the lightbar, worked ground and overlap, warnings, unlimited fields and job records, with no account. Acreline Pro ($12.99 a month or $79.99 a year, with a week free on the yearly plan) adds unlimited acres, curves and pivots, RTK receivers and exports.
+
+### How accurate is it with just my phone?
+
+About 10 ft (3 m), which suits spreading, mowing and pasture spraying with a wide implement. For row work, use an RTK receiver (about 1 inch). The fix badge and Receiver › Check the GPS say what your position is good for on your implement's width.
+
+### Which receivers work?
+
+Certified iPhone receivers (Bad Elf, Garmin GLO, Dual, EOS Arrow, Trimble R-series and others) work through iOS with no setup, free. With Pro, receivers that send NMEA over Bluetooth LE or Wi-Fi, such as Emlid Reach or ArduSimple boards, with NTRIP corrections.
+
+### Does it steer the tractor?
+
+No. Acreline is guidance: it shows and says which way to steer, and you steer.
+
+### Does it work with no cell signal?
+
+Yes. GPS doesn't need a signal, and guidance, recording and records all work offline. Only the map imagery needs a connection, unless you saved the field's aerial photo (lower 48 states) or imported your own map.
+
+### Can I bring my fields from John Deere or FieldView?
+
+Yes. Export boundaries from Operations Center or Climate FieldView as Shapefile or KML and open the file in Acreline (Fields › + › Import a file). GeoJSON, GPX and KMZ work too.
+
+### What goes on a spray record?
+
+The field, the job, the implement, worked and overlap area, distance, working time, start time and positioning, plus the products with EPA registration numbers and rates, the applicator and license number, the target, and wind and temperature. Pro exports it as PDF, CSV, GPX and KML.
+
+### Do my fields or position leave my device?
+
+Not to us: Acreline has no server. Positions, fields and records are processed and stored on your device. The map is Apple Maps; if you save an aerial photo, the field's area is sent to the US Geological Survey to fetch it; and a correction service you set up receives your position when it needs it to send corrections.
+
+### How do I cancel Acreline Pro?
+
+Pro is billed by Apple. On your iPhone or iPad: Settings › your name › Subscriptions › Acreline, and cancel at least 24 hours before the current period ends. Your fields and records stay.
+
+### Which devices and languages?
+
+iPhone and iPad with iOS 17 or later, in English, Spanish, Brazilian Portuguese, French, German, Italian and Polish.
+
+---
+
+# Acreline support
+
+Source page: https://coderalert0.github.io/acreline-site/support.html
+
+A person reads and answers every email. Write to laddothis@gmail.com with what happened and, if it's about a receiver, its make and model. Settings › Email support in the app fills in the app version, your device and the position source for you.
+
+## Accuracy and receivers
+
+### My passes don't line up
+Check what your position is good for: park and open Receiver › Check the GPS › Stand still and check. In 30 seconds Acreline measures how far the position wanders and drifts and says what that means for your implement's width. A phone's own GPS is good to about 10 ft (3 m); for row work, use an RTK receiver. If the passes are all off by the same amount after a break, tap Here to move them to where you are, or nudge them a few inches with the arrows.
+
+### The position jumps around
+Turn on Settings › Steady phone GPS (it's on unless you turned it off): it smooths the phone's position using its steady speed and direction. RTK positions pass through untouched. Trees, sheds and the cab roof can block the sky; mount the phone where it sees the sky, or use an external receiver on the roof.
+
+### The painted ground lags behind the implement
+Settings › Make up for GPS delay (on by default) measures how late positions arrive and carries the tractor forward by that much. You can also set the delay by hand. Check the implement's width and the distance behind the phone in the implement settings too.
+
+### My Bluetooth receiver won't connect
+Bluetooth receivers are part of Pro. Open Receiver, choose Bluetooth receiver (RTK) and pick yours from the list. It must send NMEA over Bluetooth LE. Certified iPhone receivers (Bad Elf, Garmin GLO and others) connect in the iPhone's own Settings instead; then choose This device's GPS in Acreline. The Receiver screen shows what's arriving, and Share receiver report sends support a report of it.
+
+### RTK corrections aren't arriving
+In Receiver › RTK corrections, check the caster address, port, mountpoint, user name and password from your provider. The screen shows whether corrections arrive whole, which satellite systems they cover and how far away the base is: past about 30 miles (50 km) from a single base, RTK fixes come slowly and passes drift by inches.
+
+## Lines, fields and jobs
+
+### How do I set a line?
+Tap Line, then A-B line at the start of the first pass, drive it and tap Set B near the end. Or choose A + heading for a line through where you are at a compass heading, a field edge for a line along the boundary, or Curve (Pro) to drive a curve once that every pass follows.
+
+### How do I import my field boundaries?
+Fields › + › Import a file, and choose a KML, KMZ, Shapefile (zip), GeoJSON or GPX file, such as an export from John Deere Operations Center or Climate FieldView. Or draw the field on the map, or drive or walk its edge.
+
+### A job was interrupted
+Acreline saves the job as you work, so a phone call, a crash or a flat battery doesn't lose it: open the app and carry on. To finish a field another day, open Records, pick the job and tap Resume this job.
+
+### I deleted something by mistake
+Records › Recently deleted keeps deleted records (with their maps), fields, lines and flags for 30 days.
+
+## Records and your data
+
+### How do I export a spray record?
+With Pro, open the record in Records and choose PDF record, Spreadsheet (CSV), Track (GPX) or Track (KML for Google Earth). The PDF has the fields a restricted-use pesticide record asks for; check it against your state's rules.
+
+### How do I move to a new phone or an iPad?
+Settings › Back up or move to another device makes one file with your fields, lines, implements, flags, prescriptions, offline maps and every record. Save it to iCloud Drive or AirDrop it, then open it on the new device: it adds what's missing and never overwrites. Restoring a new iPhone from an iCloud or computer backup also brings everything.
+
+### Can I use it with no cell signal?
+Yes. Guidance, recording and records work offline. In the lower 48 states, touch and hold a field in Fields and choose Save aerial photo for offline before you go.
+
+## Acreline Pro and billing
+
+### How do I cancel?
+Acreline Pro is billed by Apple. On your iPhone or iPad: Settings › your name › Subscriptions › Acreline, then Cancel Subscription, at least 24 hours before the current period ends. Pro stays on until then.
+
+### How do I get a refund?
+Apple handles refunds for App Store purchases: go to reportaproblem.apple.com, sign in with your Apple Account and choose the purchase.
+
+### I bought Pro. How do I get it on another device?
+Purchases belong to your Apple Account. Sign in with the same Apple Account and tap Restore purchases in Acreline's Settings.
+
+### What do I keep if Pro ends?
+Everything you recorded. Fields, lines and records stay on your device. New jobs are free up to 5 acres each again, and exporting needs Pro.
+
+
+---
+
+# Acreline privacy policy
+
+Source page: https://coderalert0.github.io/acreline-site/privacy.html
+
+Effective December 6, 2026.
+Acreline is tractor GPS guidance for iPhone and iPad. It's built so your fields and records stay yours: there's no account, no server of ours, no analytics and no advertising, and Acreline contains no third-party code. Nothing about you, your fields or your work is sent to us.
+
+## Location
+Acreline uses your device's location, or the positions of a receiver you connect, to guide your passes and map the ground you've worked. With your permission, it keeps doing so if the screen locks while you're working a field. Positions are processed on your device and kept there, in the job's track and worked-ground map.
+
+## What stays on your device
+- Fields, lines and flags: boundaries you draw, drive or import, guidance lines, and the rocks, wet spots and other flags you drop.
+- Jobs and records: each job's track and worked ground, areas, times, and the products, rates, prices, applicator, license number, target and weather you enter.
+- Implements and settings: widths and offsets, your choices in Settings, prescriptions and maps you import, and aerial photos you save.
+- Receiver settings: the receiver you chose and your correction service's address and user name; its password is kept in the device's Keychain.
+These are stored in Acreline's files on your device and are included in your device's own iCloud or computer backup, as Apple provides for every app's files.
+
+## Services Acreline talks to
+- Apple Maps: the map and place search are Apple's MapKit. To show the map or find a place, iOS asks Apple for that area, as it does for any app with a map. Directions to a field open Apple Maps.
+- US Geological Survey: if you save a field's aerial photo for offline use, Acreline asks the USGS's public National Map service for the photo of the field's area (its corner coordinates). Nothing else is sent.
+- Your correction service: if you set up RTK corrections (NTRIP), Acreline connects to the caster you entered with your user name and password, and sends it your position when the service needs it to choose or compute corrections. That service's own privacy terms apply.
+- Your receiver: a Bluetooth or Wi-Fi receiver you connect sends positions to Acreline over Bluetooth or the cab's local network.
+- Your other devices: if you turn on sending positions to an iPad, positions and your farm's fields and lines pass directly between your devices over the local network or Bluetooth, not through the internet.
+
+## Notifications
+If you allow notifications, Acreline uses them only to remind you 2 days before an Acreline Pro free trial turns into a charge.
+
+## Files you share
+When you export a record, a field or a backup file, or email support, you choose where it goes (Mail, Messages, AirDrop, Files…). Acreline only creates the file or the message. An email to support includes the app version, the device model, the iOS version, the position source and whether you have Pro, so we can help; you can delete that line before sending.
+
+## Purchases
+Acreline Pro is sold and billed by Apple. Acreline learns only whether you have Pro, never your name or payment details.
+
+## What is not collected
+No account, no contact details, no identifiers, no analytics, no advertising, no tracking, and no data sold or shared with anyone. Acreline's privacy manifest declares that it collects no data and doesn't track you.
+
+## Children
+Acreline is a tool for farm work and isn't directed to children. It collects no personal information from anyone.
+
+## Changes
+If this policy changes, the new version will be posted on this page with a new date.
+
+## Contact
+Questions about this policy: laddothis@gmail.com
