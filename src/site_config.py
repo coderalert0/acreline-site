@@ -52,7 +52,7 @@ FACTS = [
     "Offline: guidance, recording and records work with no signal. In the lower 48 states a field's USDA aerial photo (NAIP, about 60 cm a pixel) can be saved for offline use.",
     "Privacy: no account, no server of ours, no analytics, no advertising and no third-party code. Positions, fields and records are processed and stored on the device. The map and place search are Apple Maps; a saved aerial photo is requested from the US Geological Survey for the field's area; a correction service you set up receives your position when it needs it to send corrections.",
     "Hands-free: Siri, Shortcuts and the Action button can start and pause work and drop a flag. A Live Activity shows the job on the Lock Screen.",
-    "Runs on iPhone and iPad with iOS 17 or later, in English, Spanish, Brazilian Portuguese, French, German, Italian and Polish. " + STATUS,
+    "Runs on iPhone and iPad with iOS 17 or later, in English, Spanish, Brazilian Portuguese, French, German, Italian, Polish, Ukrainian, Romanian and Turkish. " + STATUS,
     "Support: email, answered by a person. Email support in Settings fills in the app version, the device and the position source.",
 ]
 DOCS = {
