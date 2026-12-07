@@ -57,7 +57,7 @@ Pro is billed by Apple. On your iPhone or iPad: Settings › your name › Subsc
 
 ### Which devices and languages?
 
-iPhone and iPad with iOS 17 or later, in English, Spanish, Brazilian Portuguese, French, German, Italian, Polish, Ukrainian, Romanian, Turkish and Hungarian. It follows your phone's language; to use another one for Acreline only, open Settings › Language in the app.
+iPhone and iPad with iOS 17 or later, in English, Spanish, Brazilian Portuguese, French, German, Italian, Polish, Ukrainian, Romanian, Turkish and Hungarian. Area in acres, hectares or decares (dönüm), lengths in feet or metres. It follows your phone's language; to use another one for Acreline only, open Settings › Language in the app.
 
 ---
 
