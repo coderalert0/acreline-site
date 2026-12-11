@@ -4,7 +4,7 @@ from datetime import date
 
 BASE = "https://coderalert0.github.io/acreline-site/"
 PREFIX = "/acreline-site/"
-APP_ID = ""   # the App Store Connect Apple ID (digits), once the record exists
+APP_ID = "6845326436"   # the App Store Connect Apple ID (digits): live Dec 10 2026
 APP = f"https://apps.apple.com/us/app/id{APP_ID}" if APP_ID else ""
 NAME = "Acreline"
 APP_NAME = "Tractor GPS: Acreline"
