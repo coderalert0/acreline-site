@@ -27,6 +27,20 @@ say "Coming soon to the App Store". Change `UPDATED` when facts are rechecked ag
 | `src/pages/support.body.html` | `support.html` (the App Store Support URL) |
 | `src/pages/privacy.body.html` | `privacy.html` (the Privacy Policy URL; the app links to it) |
 | `src/pages/terms.body.html` | `terms.html` (subscription terms; links Apple's standard EULA) |
+| `src/pages/tools/*.html` | free tools: `acreage-calculator.html`, `sprayer-calibration-calculator.html` (header lines, `---`, page HTML) |
+| `src/pages/guides/*.md` | guides (RTK and NTRIP, Emlid Reach, u-blox ZED-F9P, Bad Elf), each with a `.md` copy beside its page |
+
+## Free tools
+
+The tools run in the browser: their arithmetic is in `tools/acreage.js` and `tools/sprayer.js` (no packages; Leaflet 1.9.4,
+BSD-2-Clause, is vendored in `vendor/leaflet/` for the acreage map, whose aerial photos come from the USGS National Map),
+the page wiring in `tools/*-ui.js`. Nothing a visitor types, draws or opens is sent anywhere.
+
+```
+node --test tests/                       # unit tests of the calculations (areas checked against GeographicLib)
+npm install --no-save axe-core           # once
+node tests/browser_check.mjs             # headless Chrome: every page renders, the tools give the right answers, axe WCAG 2 A/AA
+```
 
 The support address is written by `site.js` (pages show "laddothis at gmail dot com" without JavaScript).
 

@@ -61,6 +61,344 @@ iPhone and iPad with iOS 17 or later, in English, Spanish, Brazilian Portuguese,
 
 ---
 
+# Field acreage calculator
+
+> Work out a field's area in acres and hectares three ways: tap its corners on an aerial map, paste or open its boundary (corner coordinates, KML or GeoJSON), or enter its length and width, a triangle's three sides or a center pivot's radius. Everything is worked out in your browser.
+
+Tool page: https://coderalert0.github.io/acreline-site/acreage-calculator.html (free, runs in the browser; checked December 18, 2026)
+
+## What this calculator does and doesn't do
+- It works out area on the earth's real shape. Corners are taken as latitude and longitude on the WGS84 ellipsoid (what GPS and web maps use), and the area is summed on an equal-area sphere of the same size. On the test fields in our checks it agrees with GeographicLib's geodesic polygon area to within 0.003%.
+- An acre here is 43,560 square feet (4,046.8564224 m²) and a hectare is 10,000 m². A foot is the international foot, exactly 0.3048 m, which NIST says superseded the U.S. survey foot on January 1, 2023; the two differ by 2 parts per million.
+- A drawn field is only as good as the clicks and the photo. Aerial photos can sit a few feet off the ground they show, and a corner placed one pixel off moves the edge. For a field you'll farm by the acre, use a boundary from your records or drive it with GPS.
+- It isn't a survey or legal acreage. Deeds, surveys and the acreage an agency or insurer uses for a program can differ from a measured area. Ask the office that sets the figure you need.
+- It keeps nothing. Close the page and the field is gone. Copy the corners into box 2 to keep them as text.
+## How the area is worked out
+A rectangle is length × width, a triangle uses Heron's formula from its three sides, and a circle is π × radius², times the share of a full turn for a part-circle pivot. Square feet ÷ 43,560 = acres; square metres ÷ 10,000 = hectares; 1 acre = 0.4047 ha and 1 ha = 2.4711 acres.
+
+## Sources
+
+- [GeographicLib (C. F. F. Karney): geodesic polygon areas used to check this calculator](https://geographiclib.sourceforge.io/)
+- [NIST: U.S. survey foot (why measurements now use the international foot)](https://www.nist.gov/pml/us-surveyfoot)
+- [NIST Special Publication 811, Appendix B: conversion factors (acre, hectare, foot)](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors)
+- [USGS The National Map: USGSImageryOnly basemap service (the aerial photos on the map)](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer)
+
+
+---
+
+# Sprayer calibration and swath calculator
+
+> For a boom sprayer: gallons per acre from each nozzle's flow, your ground speed and the nozzle spacing (GPA = GPM × 5940 ÷ (MPH × spacing in inches)), the flow or speed a target rate needs, a catch test that flags nozzles more than 10% off the boom's average, acres per tank, and how many passes a field takes with your swath and overlap. US or metric units.
+
+Tool page: https://coderalert0.github.io/acreline-site/sprayer-calibration-calculator.html (free, runs in the browser; checked December 18, 2026)
+
+## What this calculator does and doesn't do
+- It does the arithmetic of calibration, with the formula extension guides use for broadcast boom spraying. The answer is only as good as the numbers in: measure the flow by catching nozzle output and the speed over a measured distance in the field, as FSA2212 and AGR-239 describe.
+- It assumes every nozzle is the same and the speed is steady. FSA2212 says the result holds if speed, nozzle output and swath width are held constant. Worn or mixed nozzles change the rate: use the catch test.
+- It isn't agronomic or label advice. It doesn't choose a rate, a nozzle or a pressure, and it knows nothing about a product's label. The label is the law: follow its rates, buffers and restrictions, and ask your extension office about your sprayer.
+- Passes are counted for a rectangle, starting with a full-width pass along one edge, each later pass moving over by the width less the overlap. Headlands, point rows and turns aren't counted. Field capacity is theoretical: acres an hour with no turns, stops or refills.
+- It keeps nothing. Everything runs in your browser and is gone when you close the page.
+## How the numbers are worked out
+- Gallons per acre = gallons per minute per nozzle × 5940 ÷ (mph × nozzle spacing in inches). 5940 is 60 minutes × 99, and a strip W inches wide driven at 1 mph covers W ÷ 99 acres an hour (5,280 ft × W/12 ft ÷ 43,560 sq ft).
+- Flow needed = gallons per acre × mph × spacing ÷ 5940. 128 fl oz = 1 gallon.
+- Metric: litres per hectare = 600 × litres per minute ÷ (km/h × spacing in metres), the same formula with exact conversions (1 US gallon = 3.785411784 L; 1 gallon per acre = 9.354 L/ha).
+- Acres per tank = tank gallons ÷ gallons per acre; product per tank = acres per tank × product rate per acre (FSA2212, steps 10 and 11).
+- Passes = 1 + the field width beyond the first pass ÷ (width − overlap), rounded up. Field capacity = mph × effective width in feet ÷ 8.25 acres an hour (km/h × metres ÷ 10 hectares an hour).
+
+## Sources
+
+- [University of Arkansas Cooperative Extension FSA2212: Calibrating Boom Sprayers](https://www.uaex.uada.edu/publications/pdf/FSA2212.pdf)
+- [University of Kentucky Cooperative Extension AGR-239: Calibrating Boom Sprayers for Turf Applications](https://publications.ca.uky.edu/files/AGR239.pdf)
+- [NIST Special Publication 811, Appendix B: conversion factors (gallon, acre, mile)](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors)
+
+
+---
+
+# RTK and NTRIP for farmers, explained
+
+> RTK gives centimetre-level positions by correcting your GPS receiver with data from a base station at a known spot. NTRIP is how those corrections reach the receiver over the internet: you enter a caster's address and port, a mountpoint (the name of one correction stream), and a user name and password. Many states run a real-time network, some free and some paid; RTK2go is a free community caster. The farther the base, the larger the error, so pick the nearest mountpoint.
+
+Source page: https://coderalert0.github.io/acreline-site/rtk-and-ntrip-for-farmers.html
+Checked against its sources on December 18, 2026. Published by Acreline, tractor GPS guidance for iPhone and iPad.
+
+## What RTK does
+
+A GPS receiver working on its own is off by a metre or more, and a phone by more than that. RTK (real-time kinematic) positioning fixes most of that error by comparing your receiver's satellite measurements with those of a **base station** whose position is known, a few miles away, every second. Both receivers see nearly the same errors, so the differences cancel and the receiver can work out its position to about a centimetre.
+
+Receivers report how far they got. Emlid's documentation describes the three states most receivers use:
+
+- **Single:** no corrections are being applied; accuracy is typically several metres.
+- **Float:** corrections are arriving but the receiver hasn't resolved its solution yet; accuracy is usually between a few centimetres and about a metre.
+- **Fix:** centimetre-level. This is what row work needs.
+
+A receiver normally starts at Single, goes to Float when corrections arrive, and reaches Fix after a short while with a clear view of the sky. Trees, buildings and the cab roof can knock it back to Float.
+
+## What NTRIP is
+
+NTRIP stands for "Networked Transport of RTCM via Internet Protocol". It's the RTCM standard for sending correction data over the internet: version 1.0 became an RTCM standard in 2004, and version 2.0, completed in 2009, is described by Germany's BKG as fully downward compatible with 1.0. There are three parts:
+
+- The **caster** is the server: an address such as `rtk2go.com` and a **port**, usually 2101.
+- A **mountpoint** is the name of one correction stream on that caster, usually one base station or one network solution. A caster can carry hundreds; its **source table** lists them with their locations.
+- Your **NTRIP client** (in the receiver, its app, or an app like Acreline) logs in with a **user name and password** and passes the corrections to the receiver.
+
+The corrections themselves are in **RTCM 3** messages. Network services that compute corrections for where you are (often called VRS) need your position first, so the client sends it to the caster every few seconds as an NMEA "GGA" sentence. That's the "send my position" switch you'll see in setup screens.
+
+## Where US farmers get corrections
+
+- **A state real-time network.** Many states run one, often through the department of transportation. NOAA's National Geodetic Survey doesn't stream corrections itself (its CORS network is for post-processing), but its CORS FAQ lists public real-time networks run by its partners, state by state; NGS notes the list was last checked in May 2023. Terms differ: North Carolina, for example, charges a $500 one-time access cost for a port on its network.
+- **A dealer, co-op or commercial network**, usually a yearly subscription.
+- **RTK2go**, a free community caster at `rtk2go.com`, port 2101, where people share their own base stations. Its rules require a valid email address as your NTRIP user name. Its bases are run by volunteers, so check how far away a mountpoint is and whether its corrections arrive before you rely on it.
+- **Your own base**: a second RTK receiver on a fixed spot on the farm, sending corrections to RTK2go or directly to your rover.
+
+## How far from the base is too far
+
+The error grows with distance from the base. NGS's guidelines for single-base RTK note that most manufacturers specify an extra 1 part per million: about 1 mm for every kilometre between base and rover, on top of the receiver's own error. For survey work NGS recommends keeping single-base distances short (20 km, 12 miles, or less) so that the atmosphere is about the same over both receivers. Network (VRS) services model the atmosphere across several bases, which is why they ask for your position.
+
+For guidance, that means: pick the nearest mountpoint, and expect fixes to take longer and passes to drift more as the base gets farther away. Acreline warns when the base it's receiving is more than about 30 miles (50 km) away.
+
+## Setting up corrections in Acreline
+
+Acreline Pro connects to an RTK receiver over Bluetooth LE or Wi-Fi and runs the NTRIP client itself, relaying the corrections to the receiver over the same connection:
+
+1. Open **Receiver**, choose your receiver, and connect it.
+2. Turn on **Use RTK corrections (NTRIP)** and enter the caster, port, user name and password from your provider.
+3. Tap **List mountpoints (nearest first)**, pick one, and turn on **Send my position (network/VRS)** if your provider needs it (Acreline turns it on for mountpoints whose listing asks for it).
+4. Watch the corrections line: Acreline checks every correction message as it passes (a damaged one is counted), shows which satellite systems the corrections cover and how far away the base is, and the fix badge shows what the receiver reports: GPS, DGPS, RTK float or RTK fixed.
+
+Receivers that get their corrections from their own app (Emlid Flow, Bad Elf's app) don't need Acreline's NTRIP client at all: see the receiver pages below. Acreline doesn't sell corrections.
+
+## Frequently asked questions
+
+### Do I need internet in the field for RTK?
+
+For NTRIP, yes: the corrections come over the internet, usually through the phone's cellular data. A receiver getting corrections from your own base by radio doesn't need internet. Guidance itself (lines, lightbar, records) works offline in Acreline.
+
+### What's the difference between RTK fix and float?
+
+Fix is the centimetre-level solution. Float means corrections are arriving but the receiver hasn't resolved its solution, so the position can be off by anything from a few centimetres to about a metre. Check sky view, the distance to the base, and that corrections are arriving.
+
+### What port do NTRIP casters use?
+
+Usually 2101, but use whatever your provider gives you. If your provider offers a secure connection, turn on Secure connection (TLS) in Acreline.
+
+### Is RTK2go free?
+
+Yes. RTK2go describes itself as a free community caster. You need a valid email address as your user name, and the quality of each base depends on whoever runs it.
+
+### Does a phone's own GPS do RTK?
+
+Not in Acreline. A phone's GPS is good to about 10 feet, which is fine for spreading, mowing and wide-boom pasture spraying. For row work you need an RTK receiver.
+
+## Sources
+
+- [BKG: About Ntrip (Networked Transport of RTCM via Internet Protocol)](https://igs.bkg.bund.de/ntrip/about)
+- [Emlid: How to set up RTK over NTRIP service (Reach RS4): mountpoints, port 2101, Single, Float and Fix](https://docs.emlid.com/reachrs4/rtk-quickstart/reachrs4-as-rover/rtk-over-ntrip-service/)
+- [NOAA NGS: User Guidelines for Single Base Real Time GNSS Positioning, version 2.1 (2011)](https://geodesy.noaa.gov/PUBS_LIB/NGSRealTimeUserGuidelines.v2.1.pdf)
+- [NOAA NGS: CORS frequently asked questions (real-time networks by state)](https://geodesy.noaa.gov/CORS/cors_faqs.shtml)
+- [North Carolina Geodetic Survey: CORS and the NC GNSS Real Time Network](https://ncgs.state.nc.us/pages/CORS-and-GNSS.htm)
+- [RTK2go: the free community NTRIP caster](http://rtk2go.com/)
+
+
+---
+
+# Using an Emlid Reach with Acreline
+
+> Acreline reads an Emlid Reach over Wi-Fi. In Emlid Flow, set Position streaming to TCP server with the NMEA format (Emlid's default port is 9001), put the iPhone or iPad on the same Wi-Fi network as the Reach, then in Acreline choose Receiver › Wi-Fi receiver (RTK) and enter the Reach's IP address and port. Set up RTK corrections in Emlid Flow's Correction input, which is how Emlid documents it. External receivers are part of Acreline Pro.
+
+Source page: https://coderalert0.github.io/acreline-site/emlid-reach-with-acreline.html
+Checked against its sources on December 18, 2026. Published by Acreline, tractor GPS guidance for iPhone and iPad.
+
+## Before you start
+
+- **What Acreline needs from any receiver:** NMEA position sentences (GGA, plus RMC or VTG for speed and heading), ideally 5 to 10 a second. Acreline also reads GST for the receiver's own accuracy estimate.
+- **How it connects to a Reach:** over Wi-Fi, as a network (TCP) connection to the receiver's IP address and port. Acreline doesn't use Emlid's Bluetooth link: on iPhone and iPad, Acreline talks to Bluetooth LE serial devices (see the [u-blox page](https://coderalert0.github.io/acreline-site/u-blox-zed-f9p-with-acreline.md)), and Emlid Flow's own Bluetooth connection is for Emlid's app.
+- **Plan:** external GPS and RTK receivers are part of Acreline Pro.
+- **Honest status:** we haven't tested Acreline with a Reach in our hands yet. Acreline's Wi-Fi receiver code is tested against recorded NMEA, and the steps below follow Emlid's documentation. The Receiver screen shows exactly what's arriving, and **Share receiver report** sends it to us if something looks wrong.
+
+## 1. Stream the position from the Reach
+
+Emlid documents this for its RS2, RS3 and RS4 receivers in Emlid Flow:
+
+1. Connect to the Reach in Emlid Flow and open **Settings › Position streaming 1**.
+2. Choose **TCP server** and set the format to **NMEA**. Save.
+3. Note the port. Emlid's RS3 guide says the receiver is set to TCP port **9001** by default.
+4. Note the Reach's **IP address**: Emlid Flow shows it under the receiver's name on the Settings screen.
+
+## 2. Put both on the same Wi-Fi
+
+Emlid's guide asks for the phone or tablet and the Reach to be on the same Wi-Fi network. That can be the Reach's own hotspot (named `reach:XX:XX`, password `emlidreach` by Emlid's default) or another network both join.
+
+If you want the Reach to fetch its own RTK corrections, it needs internet access of its own: Emlid lists its built-in modem (on models that have one), a Wi-Fi network, or a mobile hotspot. A Reach on its own hotspot has no internet.
+
+## 3. Connect in Acreline
+
+1. Open **Receiver** and choose **Wi-Fi receiver (RTK)**.
+2. Enter the Reach's IP address and the port (9001 unless you changed it), then tap **Connect**.
+3. The screen shows how many updates a second arrive and the fix (GPS, DGPS, RTK float, RTK fixed). The diagnostics list each NMEA sentence type received and the last lines, so you can see whether GGA and RMC or VTG are coming.
+
+## 4. RTK corrections
+
+Set up NTRIP in Emlid Flow: open **Correction input**, add a profile with your provider's address, port (usually 2101), user name, password and mountpoint, and turn on sending the receiver's position if the provider is a network (VRS) service. Emlid's guide says the mountpoint must provide RTCM3. With the Reach doing its own corrections, leave **Use RTK corrections (NTRIP)** off in Acreline; Acreline shows the Reach's fix from its GGA sentences.
+
+Acreline can also run NTRIP itself and send the corrections back down the same Wi-Fi connection. Emlid doesn't document a Reach accepting corrections on its position streaming port, so we suggest Emlid's own Correction input. See [RTK and NTRIP explained](https://coderalert0.github.io/acreline-site/rtk-and-ntrip-for-farmers.md) for casters and mountpoints.
+
+## 5. Where to mount it
+
+Put the receiver's antenna on the cab roof with a clear view of the sky. In Acreline's implement settings, enter how far the implement works behind the antenna (and any off-centre distance), measured from the receiver antenna, so the painted ground lines up with what the implement covers. On side hills, Settings › Slope correction takes the antenna's height into account.
+
+## Frequently asked questions
+
+### Which Reach models does this cover?
+
+Any Reach that can stream NMEA as a TCP server over Wi-Fi. Emlid documents this in Emlid Flow for the Reach RS2/RS2+, RS3 and RS4. We haven't tested a particular model with Acreline yet.
+
+### Acreline connects but shows no position
+
+Check that Position streaming is set to NMEA (not another format) and that GGA is among the messages. The Receiver diagnostics show what's arriving; if the lines aren't NMEA, the format is wrong.
+
+### The fix stays at GPS or float
+
+The Reach isn't getting corrections, or can't resolve them yet. Check Correction input in Emlid Flow, that the Reach has internet, the distance to the base, and its view of the sky.
+
+### Do I need Acreline Pro?
+
+Yes, for any external receiver over Wi-Fi or Bluetooth. The free plan uses the phone's own GPS and Apple-certified receivers that feed the phone's location.
+
+## Sources
+
+- [Emlid: ArcGIS Survey123 integration (Reach RS3): Position streaming, TCP server, NMEA, port 9001, IP address](https://docs.emlid.com/reachrs3/integration/arcgis-survey123)
+- [Emlid: Connecting to Reach (RS2): hotspot name and password, client mode](https://docs.emlid.com/reachrs2/before-you-start/connecting-to-reach/)
+- [Emlid: How to set up RTK over NTRIP service (Reach RS4): Correction input, internet access, RTCM3](https://docs.emlid.com/reachrs4/rtk-quickstart/reachrs4-as-rover/rtk-over-ntrip-service/)
+- [Emlid: NMEA format (Reach RS2): supported messages](https://docs.emlid.com/reachrs2/specifications/nmea-format/)
+
+
+---
+
+# Using a u-blox ZED-F9P receiver with Acreline
+
+> A u-blox ZED-F9P board has no radio of its own, so it reaches Acreline through a bridge: a Bluetooth LE serial module (Nordic UART, HM-10 style FFE0 or Microchip transparent UART) or a Wi-Fi bridge that serves the receiver's data as a TCP server. Set the UART that feeds the bridge to output NMEA (GGA plus RMC or VTG) and accept RTCM 3 input, then Acreline shows the position and relays your NTRIP corrections back to the board. External receivers are part of Acreline Pro.
+
+Source page: https://coderalert0.github.io/acreline-site/u-blox-zed-f9p-with-acreline.html
+Checked against its sources on December 18, 2026. Published by Acreline, tractor GPS guidance for iPhone and iPad.
+
+## How a ZED-F9P reaches an iPhone
+
+The ZED-F9P is u-blox's multi-band RTK module, sold on boards by ArduSimple, SparkFun and others and used in many home-built tractor GPS setups. The module speaks over UART, USB, I2C or SPI, none of which an iPhone or iPad can use directly, so something has to carry its data over the air:
+
+- **A Bluetooth LE serial bridge.** Acreline looks for the three common "serial over Bluetooth LE" profiles: **Nordic UART** (service `6E400001-…`), the **FFE0/FFE1** profile of HM-10-style modules, and **Microchip's transparent UART** (RN4870/71 modules). A bridge using one of these shows up in Acreline's list. A bridge that only does Bluetooth Classic (SPP) won't appear: Acreline talks to Bluetooth LE devices only.
+- **A Wi-Fi bridge** (an ESP32 board, for example) that serves the receiver's serial data as a **TCP server** on your cab's Wi-Fi or its own hotspot. Acreline connects to its address and port.
+
+Either way, Acreline reads NMEA from the bridge and, when you turn on NTRIP, writes RTCM 3 corrections back through the same link to the board.
+
+**Honest status:** Acreline's Bluetooth and Wi-Fi receiver code is tested against recorded NMEA, and its NTRIP client against a live public caster, but we haven't tested a ZED-F9P board in a tractor ourselves. The Receiver screen shows what's arriving and lets you share a report with us.
+
+## 1. Set up the receiver's port
+
+Which UART the bridge is wired to depends on the board: check its documentation. Then, in u-center or your board's configuration tool:
+
+- **Output NMEA on that port**, with GGA and RMC or VTG. u-blox's integration manual lists the module's defaults: UART1 outputs NMEA (GGA, GLL, GSA, GSV, RMC, VTG and TXT) at 38400 baud and accepts RTCM 3.3 input; UART2's default is RTCM 3.3 in and out, with NMEA disabled. So a bridge on UART2 needs NMEA output turned on.
+- **Accept RTCM 3 input on the same port**, so corrections from Acreline reach the module (on by default on both UARTs, per the manual).
+- **Match the baud rate** to the bridge's, and keep it high enough for the update rate. The manual warns that the default NMEA output includes satellite data for every band received, a heavy load each second, and that the baud rate must be sufficient for it. Acreline reads GGA, RMC, VTG and GST, so the other sentences can be turned off.
+- **Update rate:** Acreline works best with 5 to 10 positions a second; it warns when fewer than 4 arrive. On the ZED-F9P that's the measurement rate (CFG-RATE-MEAS, in milliseconds).
+
+## 2. Connect in Acreline
+
+**Bluetooth LE bridge:** open **Receiver › Bluetooth receiver (RTK)** and pick the bridge from the list. The screen counts bytes and NMEA sentences received and corrections sent.
+
+**Wi-Fi bridge:** open **Receiver › Wi-Fi receiver (RTK)**, enter the bridge's IP address and TCP port, and tap **Connect**.
+
+The diagnostics list each sentence type received and say what's wrong in plain words: nothing arriving, binary data but no NMEA, sentences damaged (often a baud-rate mismatch between the module and its radio), no GGA, no fix yet, too few updates a second, or no RMC or VTG.
+
+## 3. Turn on corrections
+
+In **Receiver › RTK corrections**, enter your caster, port, user name and password, choose a mountpoint near you (**List mountpoints** sorts them by distance), and turn on **Send my position** for network (VRS) services. Acreline relays the corrections to the board and shows which satellite systems they cover and how far away the base is. The ZED-F9P is multi-band, so a mountpoint with multi-band, multi-system RTCM 3 corrections suits it. See [RTK and NTRIP explained](https://coderalert0.github.io/acreline-site/rtk-and-ntrip-for-farmers.md).
+
+## Frequently asked questions
+
+### My bridge doesn't appear in Acreline's Bluetooth list
+
+It probably uses Bluetooth Classic (SPP) only, or a Bluetooth LE profile other than the three above. Some bridges can switch modes in their firmware; check its documentation. A Wi-Fi bridge is the other route.
+
+### Positions arrive but the fix never reaches RTK fixed
+
+Check that corrections are being sent (the byte count for corrections goes up), that the board's port accepts RTCM 3 input, that the mountpoint is near and sends the systems and signals your module tracks, and that the antenna sees the sky.
+
+### Does SparkFun's RTK range work?
+
+SparkFun says its RTK products send NMEA over Bluetooth and also support Bluetooth LE in place of Bluetooth SPP. Use Bluetooth LE mode with Acreline. Several current SparkFun RTK products aren't ZED-F9P based; the connection steps are the same, the configuration tool differs.
+
+### Do I need Acreline Pro?
+
+Yes: Bluetooth and Wi-Fi receivers, with NTRIP, are part of Pro.
+
+## Sources
+
+- [u-blox: ZED-F9P Integration manual (UBX-18010802), section 3.1.3 Default interface settings](https://content.u-blox.com/sites/default/files/ZED-F9P_IntegrationManual_UBX-18010802.pdf)
+- [u-blox: ZED-F9P module](https://www.u-blox.com/en/product/zed-f9p-module)
+- [SparkFun RTK Everywhere product manual: Connecting Bluetooth (SPP and BLE)](https://docs.sparkfun.com/SparkFun_RTK_Everywhere_Firmware/connecting_bluetooth/)
+- [BKG: About Ntrip](https://igs.bkg.bund.de/ntrip/about)
+
+
+---
+
+# Bad Elf and other Apple-certified receivers with Acreline
+
+> Apple-certified (MFi) GPS receivers such as Bad Elf feed their position into iOS itself, so every app on the iPhone or iPad uses it, Acreline included. Pair the receiver as its maker describes, then in Acreline choose Receiver › This device's GPS. Acreline sees that the position comes from an accessory. RTK corrections go through the receiver maker's app (Bad Elf's Flex app has a built-in NTRIP client). This works on Acreline's free plan.
+
+Source page: https://coderalert0.github.io/acreline-site/bad-elf-and-apple-certified-receivers.html
+Checked against its sources on December 18, 2026. Published by Acreline, tractor GPS guidance for iPhone and iPad.
+
+## How certified receivers work on iPhone and iPad
+
+GPS receivers made under Apple's MFi program can supply the iPhone's or iPad's location, so every location app uses them; Bad Elf says its Flex "works great with any location-based app in the App Store". iOS (15 and later) tells apps whether a location came from an external accessory, and Acreline reads that flag. Acreline's code names Bad Elf, Garmin GLO, Dual, EOS Arrow and Trimble R-series receivers as examples; any receiver that provides location to iOS works the same way.
+
+Because the receiver feeds iOS, Acreline uses it through **This device's GPS**, the same setting as the phone's own GPS. That's part of the free plan. (Bluetooth LE and Wi-Fi receivers that Acreline talks to directly are part of Pro.)
+
+**Honest status:** we haven't tested Acreline with a Bad Elf or another certified receiver in our hands yet. iOS does the connecting, so Acreline doesn't need anything from the receiver beyond what iOS passes on.
+
+## 1. Pair the receiver
+
+Follow the maker's instructions; for most certified receivers that's pairing in the iPhone's **Settings › Bluetooth**, sometimes with the maker's own app. Once paired, the receiver's position replaces the phone's for every app.
+
+## 2. Use it in Acreline
+
+1. Open **Receiver** and choose **This device's GPS**.
+2. The badge shows the fix. iOS passes on each position and its accuracy, but not the receiver's own fix type, so for accessory positions Acreline works the fix out from the accuracy iOS reports: better than 0.5 m shows as RTK fixed, better than 1.5 m as DGPS, anything else as GPS.
+3. Park and run **Receiver › Check the GPS**: in 30 seconds Acreline measures how much the position actually wanders and drifts, and says what it's good for on your implement's width.
+
+## 3. RTK corrections
+
+Acreline's own NTRIP client sends corrections to receivers it talks to over Bluetooth LE or Wi-Fi. A certified receiver is connected to iOS, not to Acreline, so its corrections come through the maker's app instead. Bad Elf says Flex does RTK with the Bad Elf Flex app's built-in NTRIP client, once RTK is unlocked with an Extreme activation or a Flex token. Keep that app running with corrections flowing, and Acreline gets the corrected positions through iOS.
+
+For casters, mountpoints and distance to the base, see [RTK and NTRIP explained](https://coderalert0.github.io/acreline-site/rtk-and-ntrip-for-farmers.md).
+
+## What Bad Elf says Flex can do
+
+From Bad Elf's Flex specifications (checked December 18, 2026), horizontal accuracy: 1.2 m on its own, 0.3 m with SBAS (WAAS), 4 cm with L-band corrections via Atlas, and 8 mm + 1 ppm with RTK. Connectivity: Bluetooth SPP and USB serial. Bad Elf says Flex "meets all requirements under Apple's MFi program". Prices and modes are on Bad Elf's site.
+
+## Frequently asked questions
+
+### Does a certified receiver need Acreline Pro?
+
+No. It arrives as the device's own location, which every plan uses. Jobs on the free plan are up to 5 acres each; Pro removes the limit.
+
+### Acreline still shows GPS, not RTK fixed
+
+The accuracy iOS reports is above 0.5 m, so corrections probably aren't arriving. Check the maker's app: that it's connected to the caster, the mountpoint is near, and the receiver shows a fix there.
+
+### Can I use Acreline's NTRIP settings with a Bad Elf?
+
+No. Those settings relay corrections to a receiver Acreline talks to directly. Set up NTRIP in the maker's app instead.
+
+## Sources
+
+- [Bad Elf: Bad Elf Flex (specifications, MFi, NTRIP client in the Flex app)](https://bad-elf.com/pages/flex)
+- [Apple Developer: CLLocationSourceInformation.isProducedByAccessory (iOS 15 and later)](https://developer.apple.com/documentation/corelocation/cllocationsourceinformation/isproducedbyaccessory)
+- [Apple: MFi Program](https://mfi.apple.com/)
+
+
+---
+
 # Acreline support
 
 Source page: https://coderalert0.github.io/acreline-site/support.html

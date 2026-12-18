@@ -17,6 +17,17 @@ Acreline is a guidance aid: the driver stays in charge of the machine. Spray rec
 - Runs on iPhone and iPad with iOS 17 or later, in English, Spanish, Brazilian Portuguese, French, German, Italian, Polish, Ukrainian, Romanian, Turkish and Hungarian. On the App Store: https://apps.apple.com/us/app/id6845326436
 - Support: email, answered by a person. Email support in Settings fills in the app version, the device and the position source.
 
+## Free tools (run in the browser)
+
+- [Field acreage calculator](https://coderalert0.github.io/acreline-site/acreage-calculator.html): Free field acreage calculator: draw a field on an aerial map, paste corner coordinates, open a KML or GeoJSON boundary, or enter length and width.
+- [Sprayer calibration and swath calculator](https://coderalert0.github.io/acreline-site/sprayer-calibration-calculator.html): Free boom sprayer calculator: gallons per acre from nozzle flow, speed and spacing (the 5940 formula), nozzle catch test, acres per tank, swath overlap and passes.
+
+## Guides
+
+- [RTK and NTRIP for farmers, explained](https://coderalert0.github.io/acreline-site/rtk-and-ntrip-for-farmers.md): What RTK fix and float mean, what an NTRIP caster, mountpoint and port are, where US farmers get corrections, and how far from a base station is too far.
+- [Using an Emlid Reach with Acreline](https://coderalert0.github.io/acreline-site/emlid-reach-with-acreline.md): How to connect an Emlid Reach RTK receiver to Acreline over Wi-Fi: position streaming as a TCP server in NMEA, the IP address and port, and where to set up NTRIP corrections.
+- [Using a u-blox ZED-F9P receiver with Acreline](https://coderalert0.github.io/acreline-site/u-blox-zed-f9p-with-acreline.md): Connect a u-blox ZED-F9P RTK board (ArduSimple, SparkFun or DIY) to Acreline: Bluetooth LE serial or Wi-Fi TCP bridges, NMEA output and RTCM 3 corrections.
+- [Bad Elf and other Apple-certified receivers with Acreline](https://coderalert0.github.io/acreline-site/bad-elf-and-apple-certified-receivers.md): How Bad Elf and other Apple-certified (MFi) GPS receivers work with Acreline: pair in iOS, choose This device's GPS, get RTK through the maker's app.
 
 ## App
 
@@ -28,4 +39,4 @@ Acreline is a guidance aid: the driver stays in charge of the machine. Spray rec
 
 ## Optional
 
-- [Full text](https://coderalert0.github.io/acreline-site/llms-full.txt): The facts, the questions and answers, every guide and the privacy policy in one Markdown file
+- [Full text](https://coderalert0.github.io/acreline-site/llms-full.txt): The facts, the questions and answers, the free tools, every guide and the privacy policy in one Markdown file

@@ -28,12 +28,13 @@ SUMMARY = ("Acreline turns an iPhone or iPad in the cab into tractor GPS guidanc
            "receivers over Bluetooth or Wi-Fi with NTRIP corrections. There's no account, and fields and records stay on the device.")
 STATUS = (f"On the App Store: {APP}" if APP else
           "Coming soon to the App Store (not yet available). This site describes the app and its planned prices.")
-NAV = [("Features", "how"), ("Accuracy", "accuracy"), ("Pricing", "pricing")]
+NAV = [("Features", "how"), ("Accuracy", "accuracy"), ("Free tools", "tools"), ("Pricing", "pricing")]
 OG_ALT = "Acreline, tractor GPS guidance for iPhone and iPad: straight passes, less overlap"
 CARD_LINES = ("Straight passes,", "less overlap.")
 CARD_SUB = ("Tractor GPS guidance for iPhone and iPad.", "Free up to 5 acres a job. No account.")
 CTA = ("Guidance on the phone you already have", "A-B and curve lines, a lightbar, worked ground and overlap, and spray records. Free for jobs up to 5 acres, no account.")
-GUIDE_ORDER = []
+GUIDE_ORDER = ["rtk-and-ntrip-for-farmers", "emlid-reach-with-acreline", "u-blox-zed-f9p-with-acreline", "bad-elf-and-apple-certified-receivers"]
+TOOL_ORDER = ["acreage-calculator", "sprayer-calibration-calculator"]
 GUIDE_NOTE = "Guides summarize public sources. Check the rules that apply to you."
 CATEGORY = "UtilitiesApplication"
 FEATURE_LIST = ["A-B and heading lines", "Lines along a field edge", "Lightbar with distance off the line", "Spoken guidance",

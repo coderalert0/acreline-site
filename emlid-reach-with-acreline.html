@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emlid Reach as Tractor GPS with Acreline on iPhone or iPad</title>
+<meta name="description" content="How to connect an Emlid Reach RTK receiver to Acreline over Wi-Fi: position streaming as a TCP server in NMEA, the IP address and port, and where to set up NTRIP corrections.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://coderalert0.github.io/acreline-site/emlid-reach-with-acreline.html">
+<link rel="alternate" type="text/markdown" href="emlid-reach-with-acreline.md">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b140e" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6845326436">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Acreline">
+<meta property="og:title" content="Emlid Reach as Tractor GPS with Acreline on iPhone or iPad">
+<meta property="og:description" content="How to connect an Emlid Reach RTK receiver to Acreline over Wi-Fi: position streaming as a TCP server in NMEA, the IP address and port, and where to set up NTRIP corrections.">
+<meta property="og:url" content="https://coderalert0.github.io/acreline-site/emlid-reach-with-acreline.html">
+<meta property="og:image" content="https://coderalert0.github.io/acreline-site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Acreline, tractor GPS guidance for iPhone and iPad: straight passes, less overlap">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Using an Emlid Reach with Acreline", "description": "How to connect an Emlid Reach RTK receiver to Acreline over Wi-Fi: position streaming as a TCP server in NMEA, the IP address and port, and where to set up NTRIP corrections.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "mainEntityOfPage": "https://coderalert0.github.io/acreline-site/emlid-reach-with-acreline.html", "image": "https://coderalert0.github.io/acreline-site/img/og.png", "author": {"@type": "Organization", "name": "Acreline", "url": "https://coderalert0.github.io/acreline-site/", "logo": "https://coderalert0.github.io/acreline-site/img/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Acreline", "url": "https://coderalert0.github.io/acreline-site/", "logo": "https://coderalert0.github.io/acreline-site/img/icon-512.png"}, "inLanguage": "en-US", "citation": ["https://docs.emlid.com/reachrs3/integration/arcgis-survey123", "https://docs.emlid.com/reachrs2/before-you-start/connecting-to-reach/", "https://docs.emlid.com/reachrs4/rtk-quickstart/reachrs4-as-rover/rtk-over-ntrip-service/", "https://docs.emlid.com/reachrs2/specifications/nmea-format/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coderalert0.github.io/acreline-site/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coderalert0.github.io/acreline-site/#guides"}, {"@type": "ListItem", "position": 3, "name": "Emlid Reach setup", "item": "https://coderalert0.github.io/acreline-site/emlid-reach-with-acreline.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which Reach models does this cover?", "acceptedAnswer": {"@type": "Answer", "text": "Any Reach that can stream NMEA as a TCP server over Wi-Fi. Emlid documents this in Emlid Flow for the Reach RS2/RS2+, RS3 and RS4. We haven't tested a particular model with Acreline yet."}}, {"@type": "Question", "name": "Acreline connects but shows no position", "acceptedAnswer": {"@type": "Answer", "text": "Check that Position streaming is set to NMEA (not another format) and that GGA is among the messages. The Receiver diagnostics show what's arriving; if the lines aren't NMEA, the format is wrong."}}, {"@type": "Question", "name": "The fix stays at GPS or float", "acceptedAnswer": {"@type": "Answer", "text": "The Reach isn't getting corrections, or can't resolve them yet. Check Correction input in Emlid Flow, that the Reach has internet, the distance to the base, and its view of the sky."}}, {"@type": "Question", "name": "Do I need Acreline Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for any external receiver over Wi-Fi or Bluetooth. The free plan uses the phone's own GPS and Apple-certified receivers that feed the phone's location."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="34" height="34"><span>Acreline</span></a>
+    <nav class="nav" aria-label="Site">
+      <a class="hide-sm" href="./#how">Features</a><a class="hide-sm" href="./#accuracy">Accuracy</a><a class="hide-sm" href="./#tools">Free tools</a><a class="hide-sm" href="./#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+      <a class="nav-cta" href="https://apps.apple.com/us/app/id6845326436">Get the app</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="guide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <a href="./#guides">Guides</a> <span aria-hidden="true">/</span> <span>Emlid Reach setup</span></nav>
+<article>
+<h1>Using an Emlid Reach with Acreline</h1>
+<p class="updated">Checked against its sources on <time datetime="2026-12-18">December 18, 2026</time></p>
+<div class="answer"><h2>Short answer</h2><p>Acreline reads an Emlid Reach over Wi-Fi. In Emlid Flow, set Position streaming to TCP server with the NMEA format (Emlid&#x27;s default port is 9001), put the iPhone or iPad on the same Wi-Fi network as the Reach, then in Acreline choose Receiver › Wi-Fi receiver (RTK) and enter the Reach&#x27;s IP address and port. Set up RTK corrections in Emlid Flow&#x27;s Correction input, which is how Emlid documents it. External receivers are part of Acreline Pro.</p></div>
+<nav class="toc" aria-label="On this page"><p class="foot-title">On this page</p><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#1-stream-the-position-from-the-reach">1. Stream the position from the Reach</a></li><li><a href="#2-put-both-on-the-same-wi-fi">2. Put both on the same Wi-Fi</a></li><li><a href="#3-connect-in-acreline">3. Connect in Acreline</a></li><li><a href="#4-rtk-corrections">4. RTK corrections</a></li><li><a href="#5-where-to-mount-it">5. Where to mount it</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ul></nav>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li><strong>What Acreline needs from any receiver:</strong> NMEA position sentences (GGA, plus RMC or VTG for speed and heading), ideally 5 to 10 a second. Acreline also reads GST for the receiver's own accuracy estimate.</li>
+<li><strong>How it connects to a Reach:</strong> over Wi-Fi, as a network (TCP) connection to the receiver's IP address and port. Acreline doesn't use Emlid's Bluetooth link: on iPhone and iPad, Acreline talks to Bluetooth LE serial devices (see the <a href="u-blox-zed-f9p-with-acreline.html">u-blox page</a>), and Emlid Flow's own Bluetooth connection is for Emlid's app.</li>
+<li><strong>Plan:</strong> external GPS and RTK receivers are part of Acreline Pro.</li>
+<li><strong>Honest status:</strong> we haven't tested Acreline with a Reach in our hands yet. Acreline's Wi-Fi receiver code is tested against recorded NMEA, and the steps below follow Emlid's documentation. The Receiver screen shows exactly what's arriving, and <strong>Share receiver report</strong> sends it to us if something looks wrong.</li>
+</ul>
+<h2 id="1-stream-the-position-from-the-reach">1. Stream the position from the Reach</h2>
+<p>Emlid documents this for its RS2, RS3 and RS4 receivers in Emlid Flow:</p>
+<ol>
+<li>Connect to the Reach in Emlid Flow and open <strong>Settings › Position streaming 1</strong>.</li>
+<li>Choose <strong>TCP server</strong> and set the format to <strong>NMEA</strong>. Save.</li>
+<li>Note the port. Emlid's RS3 guide says the receiver is set to TCP port <strong>9001</strong> by default.</li>
+<li>Note the Reach's <strong>IP address</strong>: Emlid Flow shows it under the receiver's name on the Settings screen.</li>
+</ol>
+<h2 id="2-put-both-on-the-same-wi-fi">2. Put both on the same Wi-Fi</h2>
+<p>Emlid's guide asks for the phone or tablet and the Reach to be on the same Wi-Fi network. That can be the Reach's own hotspot (named <code>reach:XX:XX</code>, password <code>emlidreach</code> by Emlid's default) or another network both join.</p>
+<p>If you want the Reach to fetch its own RTK corrections, it needs internet access of its own: Emlid lists its built-in modem (on models that have one), a Wi-Fi network, or a mobile hotspot. A Reach on its own hotspot has no internet.</p>
+<h2 id="3-connect-in-acreline">3. Connect in Acreline</h2>
+<ol>
+<li>Open <strong>Receiver</strong> and choose <strong>Wi-Fi receiver (RTK)</strong>.</li>
+<li>Enter the Reach's IP address and the port (9001 unless you changed it), then tap <strong>Connect</strong>.</li>
+<li>The screen shows how many updates a second arrive and the fix (GPS, DGPS, RTK float, RTK fixed). The diagnostics list each NMEA sentence type received and the last lines, so you can see whether GGA and RMC or VTG are coming.</li>
+</ol>
+<h2 id="4-rtk-corrections">4. RTK corrections</h2>
+<p>Set up NTRIP in Emlid Flow: open <strong>Correction input</strong>, add a profile with your provider's address, port (usually 2101), user name, password and mountpoint, and turn on sending the receiver's position if the provider is a network (VRS) service. Emlid's guide says the mountpoint must provide RTCM3. With the Reach doing its own corrections, leave <strong>Use RTK corrections (NTRIP)</strong> off in Acreline; Acreline shows the Reach's fix from its GGA sentences.</p>
+<p>Acreline can also run NTRIP itself and send the corrections back down the same Wi-Fi connection. Emlid doesn't document a Reach accepting corrections on its position streaming port, so we suggest Emlid's own Correction input. See <a href="rtk-and-ntrip-for-farmers.html">RTK and NTRIP explained</a> for casters and mountpoints.</p>
+<h2 id="5-where-to-mount-it">5. Where to mount it</h2>
+<p>Put the receiver's antenna on the cab roof with a clear view of the sky. In Acreline's implement settings, enter how far the implement works behind the antenna (and any off-centre distance), measured from the receiver antenna, so the painted ground lines up with what the implement covers. On side hills, Settings › Slope correction takes the antenna's height into account.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="which-reach-models-does-this-cover">Which Reach models does this cover?</h3>
+<p>Any Reach that can stream NMEA as a TCP server over Wi-Fi. Emlid documents this in Emlid Flow for the Reach RS2/RS2+, RS3 and RS4. We haven't tested a particular model with Acreline yet.</p>
+<h3 id="acreline-connects-but-shows-no-position">Acreline connects but shows no position</h3>
+<p>Check that Position streaming is set to NMEA (not another format) and that GGA is among the messages. The Receiver diagnostics show what's arriving; if the lines aren't NMEA, the format is wrong.</p>
+<h3 id="the-fix-stays-at-gps-or-float">The fix stays at GPS or float</h3>
+<p>The Reach isn't getting corrections, or can't resolve them yet. Check Correction input in Emlid Flow, that the Reach has internet, the distance to the base, and its view of the sky.</p>
+<h3 id="do-i-need-acreline-pro">Do I need Acreline Pro?</h3>
+<p>Yes, for any external receiver over Wi-Fi or Bluetooth. The free plan uses the phone's own GPS and Apple-certified receivers that feed the phone's location.</p>
+<aside class="app-cta">
+  <div><h2>Guidance on the phone you already have</h2><p>A-B and curve lines, a lightbar, worked ground and overlap, and spray records. Free for jobs up to 5 acres, no account.</p></div>
+  <a class="badge" href="https://apps.apple.com/us/app/id6845326436"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+</aside>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://docs.emlid.com/reachrs3/integration/arcgis-survey123" rel="noopener">Emlid: ArcGIS Survey123 integration (Reach RS3): Position streaming, TCP server, NMEA, port 9001, IP address</a></li><li><a href="https://docs.emlid.com/reachrs2/before-you-start/connecting-to-reach/" rel="noopener">Emlid: Connecting to Reach (RS2): hotspot name and password, client mode</a></li><li><a href="https://docs.emlid.com/reachrs4/rtk-quickstart/reachrs4-as-rover/rtk-over-ntrip-service/" rel="noopener">Emlid: How to set up RTK over NTRIP service (Reach RS4): Correction input, internet access, RTCM3</a></li><li><a href="https://docs.emlid.com/reachrs2/specifications/nmea-format/" rel="noopener">Emlid: NMEA format (Reach RS2): supported messages</a></li></ul><p class="muted">Guides summarize public sources. Check the rules that apply to you.</p></section>
+<section class="related"><h2>Related guides</h2><ul><li><a href="rtk-and-ntrip-for-farmers.html">RTK and NTRIP for farmers, explained</a></li><li><a href="u-blox-zed-f9p-with-acreline.html">Using a u-blox ZED-F9P receiver with Acreline</a></li><li><a href="bad-elf-and-apple-certified-receivers.html">Bad Elf and other Apple-certified receivers with Acreline</a></li></ul></section>
+</article>
+</div>
+</main>
+<footer>
+  <div class="in">
+    <div class="foot-about">
+      <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28"><span>Acreline</span></a>
+      <p>Tractor GPS guidance for iPhone and iPad.</p>
+      <p>© 2026 Acreline. Acreline is a guidance aid: the driver stays in charge of the machine. Spray records are kept for you to check against the rules that apply to you. Acreline isn't affiliated with Apple, John Deere, Climate FieldView or the USDA.</p>
+    </div>
+    <nav aria-label="Free tools and guides"><p class="foot-title">Free tools and guides</p><a href="acreage-calculator.html">Acreage calculator</a><a href="sprayer-calibration-calculator.html">Sprayer calculator</a><a href="rtk-and-ntrip-for-farmers.html">RTK and NTRIP explained</a><a href="emlid-reach-with-acreline.html">Emlid Reach setup</a><a href="u-blox-zed-f9p-with-acreline.html">u-blox ZED-F9P setup</a><a href="bad-elf-and-apple-certified-receivers.html">Bad Elf and certified receivers</a></nav>
+    <nav aria-label="App"><p class="foot-title">App</p><a href="https://apps.apple.com/us/app/id6845326436">App Store</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="llms.txt">llms.txt</a></nav>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

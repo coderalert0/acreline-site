@@ -36,6 +36,9 @@ def parse(path):
     meta["slug"] = path.stem
     meta["related"] = [s.strip() for s in meta.get("related", "").split(",") if s.strip()]
     meta["body"] = body.strip()
+    # A guide written or rechecked after the rest carries its own date ("updated: YYYY-MM-DD").
+    meta["updated"] = meta.get("updated", UPDATED)
+    meta["updated_long"] = date.fromisoformat(meta["updated"]).strftime("%B %-d, %Y")
     faq_block = re.search(r"## Frequently asked questions\n(.*?)(?=\n## |\Z)", body, re.S)
     meta["faqs"] = re.findall(r"### (.+?)\n\n(.+?)(?=\n\n###|\Z)", faq_block.group(1).strip(), re.S) if faq_block else []
     source_block = re.search(r"## Sources\n(.*)", body, re.S)
@@ -149,7 +152,7 @@ def get_button(root=""):
 
 
 def page(slug, title, description, body, *, schema=(), kind="article", current="", root="", markdown_twin=False,
-         robots="index,follow,max-snippet:-1,max-image-preview:large"):
+         robots="index,follow,max-snippet:-1,max-image-preview:large", scripts=(), styles=()):
     url = BASE if slug == "index" else f"{BASE}{slug}.html"
     e = html.escape
     alternate = f'\n<link rel="alternate" type="text/markdown" href="{root}{slug}.md">' if markdown_twin else ""
@@ -184,7 +187,7 @@ def page(slug, title, description, body, *, schema=(), kind="article", current="
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{OG_ALT}">
 <meta name="twitter:card" content="summary_large_image">{icons}
-<link rel="stylesheet" href="{root}style.css">
+{"".join(f'<link rel="stylesheet" href="{root}{css}">' + chr(10) for css in styles)}<link rel="stylesheet" href="{root}style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="{root}llms.txt">
 {ld}
 </head>
@@ -210,11 +213,11 @@ def page(slug, title, description, body, *, schema=(), kind="article", current="
       <p>{TAGLINE}</p>
       <p>© 2026 {NAME}. {DISCLAIMER}</p>
     </div>
-    {f'<nav aria-label="Guides"><p class="foot-title">Guides</p>{FOOTER_GUIDES.replace(chr(104) + "ref=" + chr(34), "href=" + chr(34) + root)}</nav>' if FOOTER_GUIDES else ""}
+    {f'<nav aria-label="Free tools and guides"><p class="foot-title">Free tools and guides</p>{FOOTER_GUIDES.replace(chr(104) + "ref=" + chr(34), "href=" + chr(34) + root)}</nav>' if FOOTER_GUIDES else ""}
     <nav aria-label="App"><p class="foot-title">App</p>{store_link}<a href="{root}support.html">Support</a><a href="{root}privacy.html"{here("privacy")}>Privacy Policy</a><a href="{root}terms.html"{here("terms")}>Terms of Use</a><a href="{root}llms.txt">llms.txt</a></nav>
   </div>
 </footer>
-<script src="{root}site.js"></script>
+{"".join(f'<script src="{root}{js}"></script>' + chr(10) for js in scripts)}<script src="{root}site.js"></script>
 </body>
 </html>
 """
@@ -232,7 +235,7 @@ def guide_page(g, by_slug):
 <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <a href="./#guides">Guides</a> <span aria-hidden="true">/</span> <span>{e(g["nav"])}</span></nav>
 <article>
 <h1>{e(g["h1"])}</h1>
-<p class="updated">Checked against its sources on <time datetime="{UPDATED}">{UPDATED_LONG}</time></p>
+<p class="updated">Checked against its sources on <time datetime="{g["updated"]}">{g["updated_long"]}</time></p>
 <div class="answer"><h2>Short answer</h2><p>{e(g["answer"])}</p></div>
 <nav class="toc" aria-label="On this page"><p class="foot-title">On this page</p><ul>{toc}</ul></nav>
 {content}
@@ -246,7 +249,7 @@ def guide_page(g, by_slug):
 </div>"""
     crumbs = [("Home", BASE), ("Guides", BASE + "#guides"), (g["nav"], url)]
     article = {"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["description"],
-               "datePublished": UPDATED, "dateModified": UPDATED, "mainEntityOfPage": url, "image": BASE + "img/og.png",
+               "datePublished": g["updated"], "dateModified": g["updated"], "mainEntityOfPage": url, "image": BASE + "img/og.png",
                "author": PUBLISHER, "publisher": PUBLISHER, "inLanguage": "en-US", "citation": [u for _, u in g["sources"]]}
     schema = [article, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}]
@@ -257,13 +260,15 @@ def guide_page(g, by_slug):
 
 
 def guide_markdown(g):
-    body = re.sub(r"\]\((?!https?:)([a-z0-9-]+)\.html(#[a-z0-9-]+)?\)", rf"]({BASE}\1.md)", g["body"])
+    tool_slugs = {t["slug"] for t in tools}
+    body = re.sub(r"\]\((?!https?:)([a-z0-9-]+)\.html(#[a-z0-9-]+)?\)",
+                  lambda m: f"]({BASE}{m.group(1)}.html{m.group(2) or ''})" if m.group(1) in tool_slugs else f"]({BASE}{m.group(1)}.md)", g["body"])
     return f"""# {g["h1"]}
 
 > {g["answer"]}
 
 Source page: {BASE}{g["slug"]}.html
-Checked against its sources on {UPDATED_LONG}. Published by {NAME}, {TAGLINE_LOWER}
+Checked against its sources on {g["updated_long"]}. Published by {NAME}, {TAGLINE_LOWER}
 
 {body}
 """
@@ -275,21 +280,97 @@ def faq_schema(text):
         {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in pairs]}
 
 
+
+# ---------- Free tools (src/pages/tools/*.html: a header of "key: value" lines, "---", then the page's HTML) ----------
+# Each tool runs in the browser: its arithmetic lives in tools/<name>.js (tested by tests/*.test.cjs with node --test),
+# and nothing a visitor types or opens is sent anywhere.
+
+def parse_tool(path):
+    head, body = path.read_text().split("\n---\n", 1)
+    meta = {"sources": [], "scripts": [], "styles": [], "related": []}
+    for line in head.strip().splitlines():
+        key, value = line.split(": ", 1)
+        if key == "source":
+            title, url = value.rsplit(" | ", 1)
+            meta["sources"].append((title.strip(), url.strip()))
+        elif key in ("scripts", "styles", "related"):
+            meta[key] = [v.strip() for v in value.split(",") if v.strip()]
+        else:
+            meta[key] = value.strip()
+    meta["slug"] = path.stem
+    meta["body"] = body.strip()
+    meta["updated_long"] = date.fromisoformat(meta["updated"]).strftime("%B %-d, %Y")
+    return meta
+
+
+def tool_page(t, by_slug):
+    url = f'{BASE}{t["slug"]}.html'
+    e = html.escape
+    sources = "".join(f'<li><a href="{e(u)}" rel="noopener">{e(n)}</a></li>' for n, u in t["sources"])
+    related = "".join(f'<li><a href="{s}.html">{e(by_slug[s]["h1"])}</a></li>' for s in t["related"])
+    body = f"""<div class="guide tool">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <a href="./#tools">Free tools</a> <span aria-hidden="true">/</span> <span>{e(t["nav"])}</span></nav>
+<article>
+<h1>{e(t["h1"])}</h1>
+<p class="updated">Free, runs in your browser. Checked on <time datetime="{t["updated"]}">{t["updated_long"]}</time></p>
+<div class="answer"><h2>What it does</h2><p>{e(t["answer"])}</p></div>
+{t["body"]}
+<aside class="app-cta">
+  <div><h2>{e(t["cta_title"])}</h2><p>{e(t["cta_text"])}</p></div>
+  {get_button()}
+</aside>
+{f'<section class="sources"><h2>Sources</h2><ul>{sources}</ul></section>' if sources else ""}
+{f'<section class="related"><h2>Related</h2><ul>{related}</ul></section>' if related else ""}
+</article>
+</div>"""
+    crumbs = [("Home", BASE), ("Free tools", BASE + "#tools"), (t["nav"], url)]
+    app = {"@context": "https://schema.org", "@type": "WebApplication", "name": t["h1"], "url": url, "description": t["description"],
+           "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in a web browser)",
+           "browserRequirements": "Requires JavaScript", "isAccessibleForFree": True, "inLanguage": "en-US",
+           "dateModified": t["updated"], "publisher": PUBLISHER,
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+    if t["sources"]:
+        app["citation"] = [u for _, u in t["sources"]]
+    schema = [app, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}]
+    return page(t["slug"], t["title"], t["description"], body, schema=schema, current="tools",
+                scripts=t["scripts"], styles=t["styles"])
+
+
+def tool_text(t):
+    """The tool page as plain Markdown for llms-full.txt: what it does, its notes and its sources."""
+    notes = re.search(r'<section class="tool-notes"[^>]*>(.*?)</section>', t["body"], re.S)
+    text = notes.group(1) if notes else ""
+    text = re.sub(r"<h2[^>]*>(.+?)</h2>", r"\n## \1\n", text)
+    text = re.sub(r"<li>", "\n- ", text)
+    text = "\n".join(l.strip() for l in plain(text).splitlines() if l.strip())
+    sources = "\n".join(f"- [{n}]({u})" for n, u in t["sources"])
+    return (f'# {t["h1"]}\n\n> {t["answer"]}\n\nTool page: {BASE}{t["slug"]}.html (free, runs in the browser; checked '
+            f'{t["updated_long"]})\n\n{text}\n\n## Sources\n\n{sources}\n')
+
+
+tools = [parse_tool(p) for p in sorted((PAGES / "tools").glob("*.html"))]
+tools.sort(key=lambda t: TOOL_ORDER.index(t["slug"]) if t["slug"] in TOOL_ORDER else len(TOOL_ORDER))
+
 # ---------- Guides ----------
 
 guides = [parse(p) for p in sorted((PAGES / "guides").glob("*.md"))]
 order = GUIDE_ORDER
 guides.sort(key=lambda g: order.index(g["slug"]) if g["slug"] in order else len(order))
 by_slug = {g["slug"]: g for g in guides}
-FOOTER_GUIDES = "".join(f'<a href="{g["slug"]}.html">{html.escape(g["nav"])}</a>' for g in guides)
+by_slug.update({t["slug"]: t for t in tools})
+FOOTER_GUIDES = "".join(f'<a href="{x["slug"]}.html">{html.escape(x["nav"])}</a>' for x in tools + guides)
 
 for g in guides:
     (ROOT / f'{g["slug"]}.html').write_text(guide_page(g, by_slug))
     (ROOT / f'{g["slug"]}.md').write_text(guide_markdown(g))
+for t in tools:
+    (ROOT / f'{t["slug"]}.html').write_text(tool_page(t, by_slug))
 
 # ---------- Home ----------
 
 cards = "".join(f'<li><a href="{g["slug"]}.html"><strong>{html.escape(g["h1"])}</strong><span>{html.escape(g["description"])}</span></a></li>' for g in guides)
+tool_cards = "".join(f'<li><a href="{t["slug"]}.html"><strong>{html.escape(t["h1"])}</strong><span>{html.escape(t["card"])}</span></a></li>' for t in tools)
 if SHOTS:
     figures = "".join(f'<figure><img src="{s["src"]}" alt="{html.escape(s["alt"])}" loading="lazy" width="{s["w"]}" height="{s["h"]}">'
                       f'<figcaption><strong>{html.escape(s["title"])}</strong>{html.escape(s["caption"])}</figcaption></figure>' for s in SHOTS)
@@ -298,7 +379,7 @@ else:
     shots_html = ""   # screenshots: drop them in src/art/shots/ with shots.json (see README.md)
 hero_icon = f'<img class="hero-icon" src="icon.png" alt="{NAME} app icon" width="88" height="88">' if HAS_ICON else ""
 home = ((PAGES / "home.html").read_text().replace("{GET}", get_button()).replace("{GUIDES}", f'<ul class="guides">{cards}</ul>')
-        .replace("{SHOTS}", shots_html).replace("{HERO_ICON}", hero_icon))
+        .replace("{SHOTS}", shots_html).replace("{HERO_ICON}", hero_icon).replace("{TOOLS}", f'<ul class="guides">{tool_cards}</ul>'))
 faqs, home_faq = faq_schema(home)
 app_ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": APP_NAME, "alternateName": NAME, "url": BASE,
           "operatingSystem": "iOS 17.0 or later", "applicationCategory": CATEGORY, "description": SUMMARY,
@@ -333,9 +414,10 @@ missing = NOT_FOUND
 
 # ---------- Sitemap, robots, llms ----------
 
-urls = ([(BASE, "1.0")] + [(f'{BASE}{g["slug"]}.html', "0.8") for g in guides]
+urls = ([(BASE, "1.0")] + [(f'{BASE}{t["slug"]}.html', "0.9") for t in tools] + [(f'{BASE}{g["slug"]}.html', "0.8") for g in guides]
         + [(f"{BASE}support.html", "0.6"), (f"{BASE}privacy.html", "0.3"), (f"{BASE}terms.html", "0.3")])
-entries = "".join(f"  <url><loc>{u}</loc><lastmod>{UPDATED}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)
+page_dates = {f'{BASE}{x["slug"]}.html': x["updated"] for x in tools + guides}
+entries = "".join(f"  <url><loc>{u}</loc><lastmod>{page_dates.get(u, UPDATED)}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n')
 # robots.txt only counts at a host's root, so on github.io this copy is a pointer for tools that read it here; the sitemap
 # is submitted to the search engines directly.
@@ -346,6 +428,7 @@ AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Searc
 
 facts = "\n".join(f"- {f}" for f in FACTS)
 links = "\n".join(f'- [{g["h1"]}]({BASE}{g["slug"]}.md): {g["description"]}' for g in guides)
+tool_links = "\n".join(f'- [{t["h1"]}]({BASE}{t["slug"]}.html): {t["description"]}' for t in tools)
 store_line = f"- [App Store listing]({APP}): {APP_NAME}, {DEVICES}\n" if APP else ""
 (ROOT / "llms.txt").write_text(f"""# {NAME}
 
@@ -357,14 +440,14 @@ store_line = f"- [App Store listing]({APP}): {APP_NAME}, {DEVICES}\n" if APP els
 
 {facts}
 
-{("## Guides" + chr(10) + chr(10) + links + chr(10)) if guides else ""}
+{("## Free tools (run in the browser)" + chr(10) + chr(10) + tool_links + chr(10) + chr(10)) if tools else ""}{("## Guides" + chr(10) + chr(10) + links + chr(10)) if guides else ""}
 ## App
 
 {store_line}{LLMS_APP}
 
 ## Optional
 
-- [Full text]({BASE}llms-full.txt): The facts, the questions and answers, every guide and the privacy policy in one Markdown file
+- [Full text]({BASE}llms-full.txt): The facts, the questions and answers, the free tools, every guide and the privacy policy in one Markdown file
 """)
 
 
@@ -379,9 +462,10 @@ def doc_markdown(body):
 
 qa = "\n\n".join(f"### {plain(q)}\n\n{plain(a)}" for q, a in faqs)
 full = [f"# {NAME}\n\n> {SUMMARY}\n\n{DISCLAIMER} Checked on {UPDATED_LONG}. Source: {BASE}\n\n## Key facts\n\n{facts}\n\n## Questions and answers\n\n{qa}"]
+full += [tool_text(t) for t in tools]
 full += [guide_markdown(g) for g in guides]
 full.append(f"# {NAME} support\n\nSource page: {BASE}support.html\n\n{doc_markdown(bodies['support'])}\n")
 full.append(f"# {NAME} privacy policy\n\nSource page: {BASE}privacy.html\n\n{doc_markdown(bodies['privacy'])}\n")
 (ROOT / "llms-full.txt").write_text("\n\n---\n\n".join(full))
 (ROOT / ".nojekyll").write_text("")
-print(f"built home, support, privacy, terms, 404 and {len(guides)} guides; icon: {'yes' if HAS_ICON else 'no'}; screenshots: {len(SHOTS)}; App Store link: {'yes' if APP else 'not yet (APP_ID empty)'}")
+print(f"built home, support, privacy, terms, 404, {len(tools)} tools and {len(guides)} guides; icon: {'yes' if HAS_ICON else 'no'}; screenshots: {len(SHOTS)}; App Store link: {'yes' if APP else 'not yet (APP_ID empty)'}")

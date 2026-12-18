@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>u-blox ZED-F9P RTK Receivers with Acreline (Bluetooth LE or Wi-Fi)</title>
+<meta name="description" content="Connect a u-blox ZED-F9P RTK board (ArduSimple, SparkFun or DIY) to Acreline: Bluetooth LE serial or Wi-Fi TCP bridges, NMEA output and RTCM 3 corrections.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://coderalert0.github.io/acreline-site/u-blox-zed-f9p-with-acreline.html">
+<link rel="alternate" type="text/markdown" href="u-blox-zed-f9p-with-acreline.md">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b140e" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6845326436">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Acreline">
+<meta property="og:title" content="u-blox ZED-F9P RTK Receivers with Acreline (Bluetooth LE or Wi-Fi)">
+<meta property="og:description" content="Connect a u-blox ZED-F9P RTK board (ArduSimple, SparkFun or DIY) to Acreline: Bluetooth LE serial or Wi-Fi TCP bridges, NMEA output and RTCM 3 corrections.">
+<meta property="og:url" content="https://coderalert0.github.io/acreline-site/u-blox-zed-f9p-with-acreline.html">
+<meta property="og:image" content="https://coderalert0.github.io/acreline-site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Acreline, tractor GPS guidance for iPhone and iPad: straight passes, less overlap">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Using a u-blox ZED-F9P receiver with Acreline", "description": "Connect a u-blox ZED-F9P RTK board (ArduSimple, SparkFun or DIY) to Acreline: Bluetooth LE serial or Wi-Fi TCP bridges, NMEA output and RTCM 3 corrections.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "mainEntityOfPage": "https://coderalert0.github.io/acreline-site/u-blox-zed-f9p-with-acreline.html", "image": "https://coderalert0.github.io/acreline-site/img/og.png", "author": {"@type": "Organization", "name": "Acreline", "url": "https://coderalert0.github.io/acreline-site/", "logo": "https://coderalert0.github.io/acreline-site/img/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Acreline", "url": "https://coderalert0.github.io/acreline-site/", "logo": "https://coderalert0.github.io/acreline-site/img/icon-512.png"}, "inLanguage": "en-US", "citation": ["https://content.u-blox.com/sites/default/files/ZED-F9P_IntegrationManual_UBX-18010802.pdf", "https://www.u-blox.com/en/product/zed-f9p-module", "https://docs.sparkfun.com/SparkFun_RTK_Everywhere_Firmware/connecting_bluetooth/", "https://igs.bkg.bund.de/ntrip/about"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coderalert0.github.io/acreline-site/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coderalert0.github.io/acreline-site/#guides"}, {"@type": "ListItem", "position": 3, "name": "u-blox ZED-F9P setup", "item": "https://coderalert0.github.io/acreline-site/u-blox-zed-f9p-with-acreline.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "My bridge doesn't appear in Acreline's Bluetooth list", "acceptedAnswer": {"@type": "Answer", "text": "It probably uses Bluetooth Classic (SPP) only, or a Bluetooth LE profile other than the three above. Some bridges can switch modes in their firmware; check its documentation. A Wi-Fi bridge is the other route."}}, {"@type": "Question", "name": "Positions arrive but the fix never reaches RTK fixed", "acceptedAnswer": {"@type": "Answer", "text": "Check that corrections are being sent (the byte count for corrections goes up), that the board's port accepts RTCM 3 input, that the mountpoint is near and sends the systems and signals your module tracks, and that the antenna sees the sky."}}, {"@type": "Question", "name": "Does SparkFun's RTK range work?", "acceptedAnswer": {"@type": "Answer", "text": "SparkFun says its RTK products send NMEA over Bluetooth and also support Bluetooth LE in place of Bluetooth SPP. Use Bluetooth LE mode with Acreline. Several current SparkFun RTK products aren't ZED-F9P based; the connection steps are the same, the configuration tool differs."}}, {"@type": "Question", "name": "Do I need Acreline Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: Bluetooth and Wi-Fi receivers, with NTRIP, are part of Pro."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="34" height="34"><span>Acreline</span></a>
+    <nav class="nav" aria-label="Site">
+      <a class="hide-sm" href="./#how">Features</a><a class="hide-sm" href="./#accuracy">Accuracy</a><a class="hide-sm" href="./#tools">Free tools</a><a class="hide-sm" href="./#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+      <a class="nav-cta" href="https://apps.apple.com/us/app/id6845326436">Get the app</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="guide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <a href="./#guides">Guides</a> <span aria-hidden="true">/</span> <span>u-blox ZED-F9P setup</span></nav>
+<article>
+<h1>Using a u-blox ZED-F9P receiver with Acreline</h1>
+<p class="updated">Checked against its sources on <time datetime="2026-12-18">December 18, 2026</time></p>
+<div class="answer"><h2>Short answer</h2><p>A u-blox ZED-F9P board has no radio of its own, so it reaches Acreline through a bridge: a Bluetooth LE serial module (Nordic UART, HM-10 style FFE0 or Microchip transparent UART) or a Wi-Fi bridge that serves the receiver&#x27;s data as a TCP server. Set the UART that feeds the bridge to output NMEA (GGA plus RMC or VTG) and accept RTCM 3 input, then Acreline shows the position and relays your NTRIP corrections back to the board. External receivers are part of Acreline Pro.</p></div>
+<nav class="toc" aria-label="On this page"><p class="foot-title">On this page</p><ul><li><a href="#how-a-zed-f9p-reaches-an-iphone">How a ZED-F9P reaches an iPhone</a></li><li><a href="#1-set-up-the-receivers-port">1. Set up the receiver&#x27;s port</a></li><li><a href="#2-connect-in-acreline">2. Connect in Acreline</a></li><li><a href="#3-turn-on-corrections">3. Turn on corrections</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ul></nav>
+<h2 id="how-a-zed-f9p-reaches-an-iphone">How a ZED-F9P reaches an iPhone</h2>
+<p>The ZED-F9P is u-blox's multi-band RTK module, sold on boards by ArduSimple, SparkFun and others and used in many home-built tractor GPS setups. The module speaks over UART, USB, I2C or SPI, none of which an iPhone or iPad can use directly, so something has to carry its data over the air:</p>
+<ul>
+<li><strong>A Bluetooth LE serial bridge.</strong> Acreline looks for the three common "serial over Bluetooth LE" profiles: <strong>Nordic UART</strong> (service <code>6E400001-…</code>), the <strong>FFE0/FFE1</strong> profile of HM-10-style modules, and <strong>Microchip's transparent UART</strong> (RN4870/71 modules). A bridge using one of these shows up in Acreline's list. A bridge that only does Bluetooth Classic (SPP) won't appear: Acreline talks to Bluetooth LE devices only.</li>
+<li><strong>A Wi-Fi bridge</strong> (an ESP32 board, for example) that serves the receiver's serial data as a <strong>TCP server</strong> on your cab's Wi-Fi or its own hotspot. Acreline connects to its address and port.</li>
+</ul>
+<p>Either way, Acreline reads NMEA from the bridge and, when you turn on NTRIP, writes RTCM 3 corrections back through the same link to the board.</p>
+<p><strong>Honest status:</strong> Acreline's Bluetooth and Wi-Fi receiver code is tested against recorded NMEA, and its NTRIP client against a live public caster, but we haven't tested a ZED-F9P board in a tractor ourselves. The Receiver screen shows what's arriving and lets you share a report with us.</p>
+<h2 id="1-set-up-the-receivers-port">1. Set up the receiver's port</h2>
+<p>Which UART the bridge is wired to depends on the board: check its documentation. Then, in u-center or your board's configuration tool:</p>
+<ul>
+<li><strong>Output NMEA on that port</strong>, with GGA and RMC or VTG. u-blox's integration manual lists the module's defaults: UART1 outputs NMEA (GGA, GLL, GSA, GSV, RMC, VTG and TXT) at 38400 baud and accepts RTCM 3.3 input; UART2's default is RTCM 3.3 in and out, with NMEA disabled. So a bridge on UART2 needs NMEA output turned on.</li>
+<li><strong>Accept RTCM 3 input on the same port</strong>, so corrections from Acreline reach the module (on by default on both UARTs, per the manual).</li>
+<li><strong>Match the baud rate</strong> to the bridge's, and keep it high enough for the update rate. The manual warns that the default NMEA output includes satellite data for every band received, a heavy load each second, and that the baud rate must be sufficient for it. Acreline reads GGA, RMC, VTG and GST, so the other sentences can be turned off.</li>
+<li><strong>Update rate:</strong> Acreline works best with 5 to 10 positions a second; it warns when fewer than 4 arrive. On the ZED-F9P that's the measurement rate (CFG-RATE-MEAS, in milliseconds).</li>
+</ul>
+<h2 id="2-connect-in-acreline">2. Connect in Acreline</h2>
+<p><strong>Bluetooth LE bridge:</strong> open <strong>Receiver › Bluetooth receiver (RTK)</strong> and pick the bridge from the list. The screen counts bytes and NMEA sentences received and corrections sent.</p>
+<p><strong>Wi-Fi bridge:</strong> open <strong>Receiver › Wi-Fi receiver (RTK)</strong>, enter the bridge's IP address and TCP port, and tap <strong>Connect</strong>.</p>
+<p>The diagnostics list each sentence type received and say what's wrong in plain words: nothing arriving, binary data but no NMEA, sentences damaged (often a baud-rate mismatch between the module and its radio), no GGA, no fix yet, too few updates a second, or no RMC or VTG.</p>
+<h2 id="3-turn-on-corrections">3. Turn on corrections</h2>
+<p>In <strong>Receiver › RTK corrections</strong>, enter your caster, port, user name and password, choose a mountpoint near you (<strong>List mountpoints</strong> sorts them by distance), and turn on <strong>Send my position</strong> for network (VRS) services. Acreline relays the corrections to the board and shows which satellite systems they cover and how far away the base is. The ZED-F9P is multi-band, so a mountpoint with multi-band, multi-system RTCM 3 corrections suits it. See <a href="rtk-and-ntrip-for-farmers.html">RTK and NTRIP explained</a>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="my-bridge-doesnt-appear-in-acrelines-bluetooth-list">My bridge doesn't appear in Acreline's Bluetooth list</h3>
+<p>It probably uses Bluetooth Classic (SPP) only, or a Bluetooth LE profile other than the three above. Some bridges can switch modes in their firmware; check its documentation. A Wi-Fi bridge is the other route.</p>
+<h3 id="positions-arrive-but-the-fix-never-reaches-rtk-fixed">Positions arrive but the fix never reaches RTK fixed</h3>
+<p>Check that corrections are being sent (the byte count for corrections goes up), that the board's port accepts RTCM 3 input, that the mountpoint is near and sends the systems and signals your module tracks, and that the antenna sees the sky.</p>
+<h3 id="does-sparkfuns-rtk-range-work">Does SparkFun's RTK range work?</h3>
+<p>SparkFun says its RTK products send NMEA over Bluetooth and also support Bluetooth LE in place of Bluetooth SPP. Use Bluetooth LE mode with Acreline. Several current SparkFun RTK products aren't ZED-F9P based; the connection steps are the same, the configuration tool differs.</p>
+<h3 id="do-i-need-acreline-pro">Do I need Acreline Pro?</h3>
+<p>Yes: Bluetooth and Wi-Fi receivers, with NTRIP, are part of Pro.</p>
+<aside class="app-cta">
+  <div><h2>Guidance on the phone you already have</h2><p>A-B and curve lines, a lightbar, worked ground and overlap, and spray records. Free for jobs up to 5 acres, no account.</p></div>
+  <a class="badge" href="https://apps.apple.com/us/app/id6845326436"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+</aside>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://content.u-blox.com/sites/default/files/ZED-F9P_IntegrationManual_UBX-18010802.pdf" rel="noopener">u-blox: ZED-F9P Integration manual (UBX-18010802), section 3.1.3 Default interface settings</a></li><li><a href="https://www.u-blox.com/en/product/zed-f9p-module" rel="noopener">u-blox: ZED-F9P module</a></li><li><a href="https://docs.sparkfun.com/SparkFun_RTK_Everywhere_Firmware/connecting_bluetooth/" rel="noopener">SparkFun RTK Everywhere product manual: Connecting Bluetooth (SPP and BLE)</a></li><li><a href="https://igs.bkg.bund.de/ntrip/about" rel="noopener">BKG: About Ntrip</a></li></ul><p class="muted">Guides summarize public sources. Check the rules that apply to you.</p></section>
+<section class="related"><h2>Related guides</h2><ul><li><a href="rtk-and-ntrip-for-farmers.html">RTK and NTRIP for farmers, explained</a></li><li><a href="emlid-reach-with-acreline.html">Using an Emlid Reach with Acreline</a></li><li><a href="bad-elf-and-apple-certified-receivers.html">Bad Elf and other Apple-certified receivers with Acreline</a></li></ul></section>
+</article>
+</div>
+</main>
+<footer>
+  <div class="in">
+    <div class="foot-about">
+      <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28"><span>Acreline</span></a>
+      <p>Tractor GPS guidance for iPhone and iPad.</p>
+      <p>© 2026 Acreline. Acreline is a guidance aid: the driver stays in charge of the machine. Spray records are kept for you to check against the rules that apply to you. Acreline isn't affiliated with Apple, John Deere, Climate FieldView or the USDA.</p>
+    </div>
+    <nav aria-label="Free tools and guides"><p class="foot-title">Free tools and guides</p><a href="acreage-calculator.html">Acreage calculator</a><a href="sprayer-calibration-calculator.html">Sprayer calculator</a><a href="rtk-and-ntrip-for-farmers.html">RTK and NTRIP explained</a><a href="emlid-reach-with-acreline.html">Emlid Reach setup</a><a href="u-blox-zed-f9p-with-acreline.html">u-blox ZED-F9P setup</a><a href="bad-elf-and-apple-certified-receivers.html">Bad Elf and certified receivers</a></nav>
+    <nav aria-label="App"><p class="foot-title">App</p><a href="https://apps.apple.com/us/app/id6845326436">App Store</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="llms.txt">llms.txt</a></nav>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

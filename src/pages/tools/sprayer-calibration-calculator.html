@@ -1,0 +1,98 @@
+title: Sprayer Calibration Calculator: GPA, Nozzle Flow and Swath
+description: Free boom sprayer calculator: gallons per acre from nozzle flow, speed and spacing (the 5940 formula), nozzle catch test, acres per tank, swath overlap and passes.
+h1: Sprayer calibration and swath calculator
+nav: Sprayer calculator
+card: Gallons per acre from nozzle flow, speed and spacing (the 5940 formula), a nozzle catch test, acres per tank, and swath overlap and passes.
+answer: For a boom sprayer: gallons per acre from each nozzle's flow, your ground speed and the nozzle spacing (GPA = GPM × 5940 ÷ (MPH × spacing in inches)), the flow or speed a target rate needs, a catch test that flags nozzles more than 10% off the boom's average, acres per tank, and how many passes a field takes with your swath and overlap. US or metric units.
+updated: 2026-12-18
+cta_title: Lightbar guidance and spray records on your phone
+cta_text: Acreline shows each pass and the overlap as you spray, and keeps a record with products, rates, applicator and weather. Give a product its price and it shows what the overlap cost. Free for jobs up to 5 acres.
+scripts: tools/sprayer.js, tools/sprayer-ui.js
+related: acreage-calculator, rtk-and-ntrip-for-farmers
+source: University of Arkansas Cooperative Extension FSA2212: Calibrating Boom Sprayers | https://www.uaex.uada.edu/publications/pdf/FSA2212.pdf
+source: University of Kentucky Cooperative Extension AGR-239: Calibrating Boom Sprayers for Turf Applications | https://publications.ca.uky.edu/files/AGR239.pdf
+source: NIST Special Publication 811, Appendix B: conversion factors (gallon, acre, mile) | https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors
+---
+<noscript><p class="notice">This calculator needs JavaScript. The formulas are written out under "How the numbers are worked out" below.</p></noscript>
+
+<fieldset class="tool-units">
+  <legend>Units</legend>
+  <label><input type="radio" name="units" value="us" checked> US (gallons, mph, inches, feet)</label>
+  <label><input type="radio" name="units" value="metric"> Metric (litres, km/h, cm, metres)</label>
+</fieldset>
+
+<section class="tool-card" id="rate" aria-labelledby="rate-h">
+  <h2 id="rate-h">1. Application rate from your nozzles</h2>
+  <div class="tool-grid">
+    <div><label for="flow"><span data-us>Flow per nozzle</span></label>
+      <div class="with-unit"><input id="flow" type="number" min="0" step="any" inputmode="decimal">
+        <select id="flow-unit" aria-label="Flow unit">
+          <option value="gpm" data-sys="us">gal/min</option>
+          <option value="oz" data-sys="us">fl oz/min</option>
+          <option value="lpm" data-sys="metric">L/min</option>
+        </select></div></div>
+    <div><label for="speed">Ground speed (<span class="u-speed">mph</span>)</label><input id="speed" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div><label for="spacing">Nozzle spacing (<span class="u-spacing">inches</span>)</label><input id="spacing" type="number" min="0" step="any" inputmode="decimal"></div>
+  </div>
+  <output id="rate-result" class="tool-result" aria-live="polite">Enter the flow, speed and spacing.</output>
+  <details>
+    <summary>Catch test: check each nozzle</summary>
+    <p>Catch each nozzle's output for one minute and type the amounts below (any one unit, such as fl oz or mL), separated by commas or one per line. FSA2212 asks that every nozzle be within 10% of the boom's average.</p>
+    <label for="catch">Each nozzle's catch in one minute</label>
+    <textarea id="catch" rows="3" spellcheck="false" placeholder="50, 52, 49, 51, 40, 58"></textarea>
+    <p><label><input type="checkbox" id="catch-use"> Use the average as the flow per nozzle above (fl oz/min in US units, mL/min in metric)</label></p>
+    <output id="catch-result" class="tool-result" aria-live="polite"></output>
+  </details>
+</section>
+
+<section class="tool-card" id="target" aria-labelledby="target-h">
+  <h2 id="target-h">2. Flow or speed for a target rate</h2>
+  <div class="tool-grid">
+    <div><label for="t-rate">Target rate (<span class="u-rate">gal/acre</span>)</label><input id="t-rate" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div><label for="t-speed">Ground speed (<span class="u-speed">mph</span>)</label><input id="t-speed" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div><label for="t-spacing">Nozzle spacing (<span class="u-spacing">inches</span>)</label><input id="t-spacing" type="number" min="0" step="any" inputmode="decimal"></div>
+  </div>
+  <output id="target-result" class="tool-result" aria-live="polite">Enter the target rate, speed and spacing.</output>
+</section>
+
+<section class="tool-card" id="tank" aria-labelledby="tank-h">
+  <h2 id="tank-h">3. Acres per tank and product per tank</h2>
+  <div class="tool-grid">
+    <div><label for="tank-size">Tank size (<span class="u-vol">gallons</span>)</label><input id="tank-size" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div><label for="tank-rate">Application rate (<span class="u-rate">gal/acre</span>)</label><input id="tank-rate" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div><label for="product">Product rate per <span class="u-area1">acre</span> (from the label; optional)</label><input id="product" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div><label for="product-unit">Product unit</label><input id="product-unit" type="text" value="quarts" autocomplete="off"></div>
+  </div>
+  <output id="tank-result" class="tool-result" aria-live="polite">Enter the tank size and the rate.</output>
+</section>
+
+<section class="tool-card" id="swath" aria-labelledby="swath-h">
+  <h2 id="swath-h">4. Swath, overlap and passes</h2>
+  <div class="tool-grid">
+    <div><label for="width">Implement or boom width (<span class="u-len">ft</span>)</label><input id="width" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div><label for="overlap">Overlap on each pass (<span class="u-len">ft</span>)</label><input id="overlap" type="number" min="0" step="any" value="0" inputmode="decimal"></div>
+    <div><label for="field-w">Field width across the passes (<span class="u-len">ft</span>)</label><input id="field-w" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div><label for="field-l">Field length along the passes (<span class="u-len">ft</span>)</label><input id="field-l" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div><label for="s-speed">Working speed (<span class="u-speed">mph</span>; optional)</label><input id="s-speed" type="number" min="0" step="any" inputmode="decimal"></div>
+  </div>
+  <output id="swath-result" class="tool-result" aria-live="polite">Enter the implement width.</output>
+</section>
+
+<section class="tool-notes" aria-labelledby="notes-h">
+  <h2 id="notes-h">What this calculator does and doesn't do</h2>
+  <ul>
+    <li><strong>It does the arithmetic of calibration,</strong> with the formula extension guides use for broadcast boom spraying. The answer is only as good as the numbers in: measure the flow by catching nozzle output and the speed over a measured distance in the field, as FSA2212 and AGR-239 describe.</li>
+    <li><strong>It assumes every nozzle is the same and the speed is steady.</strong> FSA2212 says the result holds if speed, nozzle output and swath width are held constant. Worn or mixed nozzles change the rate: use the catch test.</li>
+    <li><strong>It isn't agronomic or label advice.</strong> It doesn't choose a rate, a nozzle or a pressure, and it knows nothing about a product's label. The label is the law: follow its rates, buffers and restrictions, and ask your extension office about your sprayer.</li>
+    <li><strong>Passes are counted for a rectangle</strong>, starting with a full-width pass along one edge, each later pass moving over by the width less the overlap. Headlands, point rows and turns aren't counted. Field capacity is theoretical: acres an hour with no turns, stops or refills.</li>
+    <li><strong>It keeps nothing.</strong> Everything runs in your browser and is gone when you close the page.</li>
+  </ul>
+  <h2>How the numbers are worked out</h2>
+  <ul>
+    <li>Gallons per acre = gallons per minute per nozzle × 5940 ÷ (mph × nozzle spacing in inches). 5940 is 60 minutes × 99, and a strip W inches wide driven at 1 mph covers W ÷ 99 acres an hour (5,280 ft × W/12 ft ÷ 43,560 sq ft).</li>
+    <li>Flow needed = gallons per acre × mph × spacing ÷ 5940. 128 fl oz = 1 gallon.</li>
+    <li>Metric: litres per hectare = 600 × litres per minute ÷ (km/h × spacing in metres), the same formula with exact conversions (1 US gallon = 3.785411784 L; 1 gallon per acre = 9.354 L/ha).</li>
+    <li>Acres per tank = tank gallons ÷ gallons per acre; product per tank = acres per tank × product rate per acre (FSA2212, steps 10 and 11).</li>
+    <li>Passes = 1 + the field width beyond the first pass ÷ (width − overlap), rounded up. Field capacity = mph × effective width in feet ÷ 8.25 acres an hour (km/h × metres ÷ 10 hectares an hour).</li>
+  </ul>
+</section>

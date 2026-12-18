@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Acreage Calculator: Draw, Import or Measure a Field</title>
+<meta name="description" content="Free field acreage calculator: draw a field on an aerial map, paste corner coordinates, open a KML or GeoJSON boundary, or enter length and width.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://coderalert0.github.io/acreline-site/acreage-calculator.html">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b140e" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6845326436">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Acreline">
+<meta property="og:title" content="Field Acreage Calculator: Draw, Import or Measure a Field">
+<meta property="og:description" content="Free field acreage calculator: draw a field on an aerial map, paste corner coordinates, open a KML or GeoJSON boundary, or enter length and width.">
+<meta property="og:url" content="https://coderalert0.github.io/acreline-site/acreage-calculator.html">
+<meta property="og:image" content="https://coderalert0.github.io/acreline-site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Acreline, tractor GPS guidance for iPhone and iPad: straight passes, less overlap">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Field acreage calculator", "url": "https://coderalert0.github.io/acreline-site/acreage-calculator.html", "description": "Free field acreage calculator: draw a field on an aerial map, paste corner coordinates, open a KML or GeoJSON boundary, or enter length and width.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "en-US", "dateModified": "2026-12-18", "publisher": {"@type": "Organization", "name": "Acreline", "url": "https://coderalert0.github.io/acreline-site/", "logo": "https://coderalert0.github.io/acreline-site/img/icon-512.png"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "citation": ["https://geographiclib.sourceforge.io/", "https://www.nist.gov/pml/us-surveyfoot", "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors", "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coderalert0.github.io/acreline-site/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://coderalert0.github.io/acreline-site/#tools"}, {"@type": "ListItem", "position": 3, "name": "Acreage calculator", "item": "https://coderalert0.github.io/acreline-site/acreage-calculator.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="34" height="34"><span>Acreline</span></a>
+    <nav class="nav" aria-label="Site">
+      <a class="hide-sm" href="./#how">Features</a><a class="hide-sm" href="./#accuracy">Accuracy</a><a class="hide-sm" href="./#tools">Free tools</a><a class="hide-sm" href="./#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+      <a class="nav-cta" href="https://apps.apple.com/us/app/id6845326436">Get the app</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="guide tool">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <a href="./#tools">Free tools</a> <span aria-hidden="true">/</span> <span>Acreage calculator</span></nav>
+<article>
+<h1>Field acreage calculator</h1>
+<p class="updated">Free, runs in your browser. Checked on <time datetime="2026-12-18">December 18, 2026</time></p>
+<div class="answer"><h2>What it does</h2><p>Work out a field&#x27;s area in acres and hectares three ways: tap its corners on an aerial map, paste or open its boundary (corner coordinates, KML or GeoJSON), or enter its length and width, a triangle&#x27;s three sides or a center pivot&#x27;s radius. Everything is worked out in your browser.</p></div>
+<noscript><p class="notice">This calculator needs JavaScript. The "How the area is worked out" section below explains the arithmetic if you'd rather do it by hand.</p></noscript>
+
+<section class="tool-card" id="draw" aria-labelledby="draw-h">
+  <h2 id="draw-h">1. Draw the field on a map</h2>
+  <p>Click or tap each corner of the field in turn; the area updates with every corner. Drag a corner to move it. Pinch or use + and − to zoom.</p>
+  <form class="tool-row" id="goto-form">
+    <label for="goto">Go to</label>
+    <input id="goto" name="goto" inputmode="text" autocomplete="off" placeholder="41.59, -93.62" aria-describedby="goto-help">
+    <button type="submit" class="btn-small">Go</button>
+    <button type="button" class="btn-small" id="locate">My location</button>
+  </form>
+  <p class="hint" id="goto-help">Latitude, longitude in decimal degrees. "My location" asks your browser for your position and only moves the map.</p>
+  <div id="map" class="tool-map" role="region" aria-label="Aerial map: click or tap to add a field corner"></div>
+  <div class="tool-actions">
+    <button type="button" class="btn-small" id="undo">Undo last corner</button>
+    <button type="button" class="btn-small" id="clear">Clear</button>
+    <button type="button" class="btn-small" id="to-text">Copy the corners into box 2</button>
+  </div>
+  <output id="draw-result" class="tool-result" aria-live="polite">Add at least 3 corners.</output>
+  <p class="hint">Aerial photos: USDA, USGS The National Map: Orthoimagery, United States only. Your browser loads the photos for the area you look at from the USGS; the corners you draw stay on your device.</p>
+</section>
+
+<section class="tool-card" id="boundary" aria-labelledby="boundary-h">
+  <h2 id="boundary-h">2. Paste corners, or open a boundary file</h2>
+  <label for="coords">Corner coordinates, one per line: latitude, longitude</label>
+  <textarea id="coords" rows="6" spellcheck="false" autocomplete="off" placeholder="41.5901, -93.6230&#10;41.5901, -93.6170&#10;41.5946, -93.6170&#10;41.5946, -93.6230"></textarea>
+  <div class="tool-actions">
+    <button type="button" class="btn-small" id="coords-go">Work out the area</button>
+    <label class="file-pick" for="file">Open a KML or GeoJSON file <input type="file" id="file" accept=".kml,.geojson,.json,application/vnd.google-earth.kml+xml,application/geo+json"></label>
+  </div>
+  <output id="boundary-result" class="tool-result" aria-live="polite"></output>
+  <p class="hint">Files are read by your browser on your device and never uploaded. KML and GeoJSON polygons work, including holes and several fields in one file (for example a boundary exported from John Deere Operations Center or Climate FieldView as KML). For a KMZ, unzip it first: it's a zipped KML.</p>
+</section>
+
+<section class="tool-card" id="dimensions" aria-labelledby="dim-h">
+  <h2 id="dim-h">3. From measurements</h2>
+  <div class="tool-grid">
+    <div><label for="shape">Shape</label>
+      <select id="shape">
+        <option value="rectangle">Rectangle (length and width)</option>
+        <option value="triangle">Triangle (three sides)</option>
+        <option value="circle">Circle or center pivot (radius)</option>
+      </select></div>
+    <div><label for="unit">Unit</label>
+      <select id="unit">
+        <option value="ft">feet</option>
+        <option value="yd">yards</option>
+        <option value="m">metres</option>
+        <option value="rod">rods (16.5 ft)</option>
+        <option value="chain">chains (66 ft)</option>
+        <option value="mi">miles</option>
+      </select></div>
+    <div data-shape="rectangle triangle"><label for="d1" id="d1-label">Length</label><input id="d1" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div data-shape="rectangle triangle"><label for="d2" id="d2-label">Width</label><input id="d2" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div data-shape="triangle" hidden><label for="d3">Third side</label><input id="d3" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div data-shape="circle" hidden><label for="radius">Radius (for a pivot: from the pivot point to the edge of the watered circle)</label><input id="radius" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div data-shape="circle" hidden><label for="sweep">Degrees it turns (360 for a full circle)</label><input id="sweep" type="number" min="1" max="360" step="any" value="360" inputmode="decimal"></div>
+  </div>
+  <output id="dim-result" class="tool-result" aria-live="polite">Enter the measurements.</output>
+</section>
+
+<section class="tool-notes" aria-labelledby="notes-h">
+  <h2 id="notes-h">What this calculator does and doesn't do</h2>
+  <ul>
+    <li><strong>It works out area on the earth's real shape.</strong> Corners are taken as latitude and longitude on the WGS84 ellipsoid (what GPS and web maps use), and the area is summed on an equal-area sphere of the same size. On the test fields in our checks it agrees with GeographicLib's geodesic polygon area to within 0.003%.</li>
+    <li><strong>An acre here is 43,560 square feet</strong> (4,046.8564224 m²) and a hectare is 10,000 m². A foot is the international foot, exactly 0.3048 m, which NIST says superseded the U.S. survey foot on January 1, 2023; the two differ by 2 parts per million.</li>
+    <li><strong>A drawn field is only as good as the clicks and the photo.</strong> Aerial photos can sit a few feet off the ground they show, and a corner placed one pixel off moves the edge. For a field you'll farm by the acre, use a boundary from your records or drive it with GPS.</li>
+    <li><strong>It isn't a survey or legal acreage.</strong> Deeds, surveys and the acreage an agency or insurer uses for a program can differ from a measured area. Ask the office that sets the figure you need.</li>
+    <li><strong>It keeps nothing.</strong> Close the page and the field is gone. Copy the corners into box 2 to keep them as text.</li>
+  </ul>
+  <h2>How the area is worked out</h2>
+  <p>A rectangle is length × width, a triangle uses Heron's formula from its three sides, and a circle is π × radius², times the share of a full turn for a part-circle pivot. Square feet ÷ 43,560 = acres; square metres ÷ 10,000 = hectares; 1 acre = 0.4047 ha and 1 ha = 2.4711 acres.</p>
+</section>
+<aside class="app-cta">
+  <div><h2>Measure the field as you drive it</h2><p>Acreline draws or drives a field boundary, imports KML, Shapefile and GeoJSON, and counts worked ground and overlap pass by pass. Free for jobs up to 5 acres, no account.</p></div>
+  <a class="badge" href="https://apps.apple.com/us/app/id6845326436"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+</aside>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://geographiclib.sourceforge.io/" rel="noopener">GeographicLib (C. F. F. Karney): geodesic polygon areas used to check this calculator</a></li><li><a href="https://www.nist.gov/pml/us-surveyfoot" rel="noopener">NIST: U.S. survey foot (why measurements now use the international foot)</a></li><li><a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors" rel="noopener">NIST Special Publication 811, Appendix B: conversion factors (acre, hectare, foot)</a></li><li><a href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer" rel="noopener">USGS The National Map: USGSImageryOnly basemap service (the aerial photos on the map)</a></li></ul></section>
+<section class="related"><h2>Related</h2><ul><li><a href="sprayer-calibration-calculator.html">Sprayer calibration and swath calculator</a></li><li><a href="rtk-and-ntrip-for-farmers.html">RTK and NTRIP for farmers, explained</a></li></ul></section>
+</article>
+</div>
+</main>
+<footer>
+  <div class="in">
+    <div class="foot-about">
+      <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28"><span>Acreline</span></a>
+      <p>Tractor GPS guidance for iPhone and iPad.</p>
+      <p>© 2026 Acreline. Acreline is a guidance aid: the driver stays in charge of the machine. Spray records are kept for you to check against the rules that apply to you. Acreline isn't affiliated with Apple, John Deere, Climate FieldView or the USDA.</p>
+    </div>
+    <nav aria-label="Free tools and guides"><p class="foot-title">Free tools and guides</p><a href="acreage-calculator.html">Acreage calculator</a><a href="sprayer-calibration-calculator.html">Sprayer calculator</a><a href="rtk-and-ntrip-for-farmers.html">RTK and NTRIP explained</a><a href="emlid-reach-with-acreline.html">Emlid Reach setup</a><a href="u-blox-zed-f9p-with-acreline.html">u-blox ZED-F9P setup</a><a href="bad-elf-and-apple-certified-receivers.html">Bad Elf and certified receivers</a></nav>
+    <nav aria-label="App"><p class="foot-title">App</p><a href="https://apps.apple.com/us/app/id6845326436">App Store</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="llms.txt">llms.txt</a></nav>
+  </div>
+</footer>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="tools/acreage.js"></script>
+<script src="tools/acreage-ui.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

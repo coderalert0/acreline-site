@@ -1,0 +1,90 @@
+title: Field Acreage Calculator: Draw, Import or Measure a Field
+description: Free field acreage calculator: draw a field on an aerial map, paste corner coordinates, open a KML or GeoJSON boundary, or enter length and width.
+h1: Field acreage calculator
+nav: Acreage calculator
+card: Draw a field on an aerial map, paste its corners, open a KML or GeoJSON boundary, or enter length and width. Acres and hectares.
+answer: Work out a field's area in acres and hectares three ways: tap its corners on an aerial map, paste or open its boundary (corner coordinates, KML or GeoJSON), or enter its length and width, a triangle's three sides or a center pivot's radius. Everything is worked out in your browser.
+updated: 2026-12-18
+cta_title: Measure the field as you drive it
+cta_text: Acreline draws or drives a field boundary, imports KML, Shapefile and GeoJSON, and counts worked ground and overlap pass by pass. Free for jobs up to 5 acres, no account.
+styles: vendor/leaflet/leaflet.css
+scripts: vendor/leaflet/leaflet.js, tools/acreage.js, tools/acreage-ui.js
+related: sprayer-calibration-calculator, rtk-and-ntrip-for-farmers
+source: GeographicLib (C. F. F. Karney): geodesic polygon areas used to check this calculator | https://geographiclib.sourceforge.io/
+source: NIST: U.S. survey foot (why measurements now use the international foot) | https://www.nist.gov/pml/us-surveyfoot
+source: NIST Special Publication 811, Appendix B: conversion factors (acre, hectare, foot) | https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors
+source: USGS The National Map: USGSImageryOnly basemap service (the aerial photos on the map) | https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer
+---
+<noscript><p class="notice">This calculator needs JavaScript. The "How the area is worked out" section below explains the arithmetic if you'd rather do it by hand.</p></noscript>
+
+<section class="tool-card" id="draw" aria-labelledby="draw-h">
+  <h2 id="draw-h">1. Draw the field on a map</h2>
+  <p>Click or tap each corner of the field in turn; the area updates with every corner. Drag a corner to move it. Pinch or use + and − to zoom.</p>
+  <form class="tool-row" id="goto-form">
+    <label for="goto">Go to</label>
+    <input id="goto" name="goto" inputmode="text" autocomplete="off" placeholder="41.59, -93.62" aria-describedby="goto-help">
+    <button type="submit" class="btn-small">Go</button>
+    <button type="button" class="btn-small" id="locate">My location</button>
+  </form>
+  <p class="hint" id="goto-help">Latitude, longitude in decimal degrees. "My location" asks your browser for your position and only moves the map.</p>
+  <div id="map" class="tool-map" role="region" aria-label="Aerial map: click or tap to add a field corner"></div>
+  <div class="tool-actions">
+    <button type="button" class="btn-small" id="undo">Undo last corner</button>
+    <button type="button" class="btn-small" id="clear">Clear</button>
+    <button type="button" class="btn-small" id="to-text">Copy the corners into box 2</button>
+  </div>
+  <output id="draw-result" class="tool-result" aria-live="polite">Add at least 3 corners.</output>
+  <p class="hint">Aerial photos: USDA, USGS The National Map: Orthoimagery, United States only. Your browser loads the photos for the area you look at from the USGS; the corners you draw stay on your device.</p>
+</section>
+
+<section class="tool-card" id="boundary" aria-labelledby="boundary-h">
+  <h2 id="boundary-h">2. Paste corners, or open a boundary file</h2>
+  <label for="coords">Corner coordinates, one per line: latitude, longitude</label>
+  <textarea id="coords" rows="6" spellcheck="false" autocomplete="off" placeholder="41.5901, -93.6230&#10;41.5901, -93.6170&#10;41.5946, -93.6170&#10;41.5946, -93.6230"></textarea>
+  <div class="tool-actions">
+    <button type="button" class="btn-small" id="coords-go">Work out the area</button>
+    <label class="file-pick" for="file">Open a KML or GeoJSON file <input type="file" id="file" accept=".kml,.geojson,.json,application/vnd.google-earth.kml+xml,application/geo+json"></label>
+  </div>
+  <output id="boundary-result" class="tool-result" aria-live="polite"></output>
+  <p class="hint">Files are read by your browser on your device and never uploaded. KML and GeoJSON polygons work, including holes and several fields in one file (for example a boundary exported from John Deere Operations Center or Climate FieldView as KML). For a KMZ, unzip it first: it's a zipped KML.</p>
+</section>
+
+<section class="tool-card" id="dimensions" aria-labelledby="dim-h">
+  <h2 id="dim-h">3. From measurements</h2>
+  <div class="tool-grid">
+    <div><label for="shape">Shape</label>
+      <select id="shape">
+        <option value="rectangle">Rectangle (length and width)</option>
+        <option value="triangle">Triangle (three sides)</option>
+        <option value="circle">Circle or center pivot (radius)</option>
+      </select></div>
+    <div><label for="unit">Unit</label>
+      <select id="unit">
+        <option value="ft">feet</option>
+        <option value="yd">yards</option>
+        <option value="m">metres</option>
+        <option value="rod">rods (16.5 ft)</option>
+        <option value="chain">chains (66 ft)</option>
+        <option value="mi">miles</option>
+      </select></div>
+    <div data-shape="rectangle triangle"><label for="d1" id="d1-label">Length</label><input id="d1" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div data-shape="rectangle triangle"><label for="d2" id="d2-label">Width</label><input id="d2" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div data-shape="triangle" hidden><label for="d3">Third side</label><input id="d3" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div data-shape="circle" hidden><label for="radius">Radius (for a pivot: from the pivot point to the edge of the watered circle)</label><input id="radius" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div data-shape="circle" hidden><label for="sweep">Degrees it turns (360 for a full circle)</label><input id="sweep" type="number" min="1" max="360" step="any" value="360" inputmode="decimal"></div>
+  </div>
+  <output id="dim-result" class="tool-result" aria-live="polite">Enter the measurements.</output>
+</section>
+
+<section class="tool-notes" aria-labelledby="notes-h">
+  <h2 id="notes-h">What this calculator does and doesn't do</h2>
+  <ul>
+    <li><strong>It works out area on the earth's real shape.</strong> Corners are taken as latitude and longitude on the WGS84 ellipsoid (what GPS and web maps use), and the area is summed on an equal-area sphere of the same size. On the test fields in our checks it agrees with GeographicLib's geodesic polygon area to within 0.003%.</li>
+    <li><strong>An acre here is 43,560 square feet</strong> (4,046.8564224 m²) and a hectare is 10,000 m². A foot is the international foot, exactly 0.3048 m, which NIST says superseded the U.S. survey foot on January 1, 2023; the two differ by 2 parts per million.</li>
+    <li><strong>A drawn field is only as good as the clicks and the photo.</strong> Aerial photos can sit a few feet off the ground they show, and a corner placed one pixel off moves the edge. For a field you'll farm by the acre, use a boundary from your records or drive it with GPS.</li>
+    <li><strong>It isn't a survey or legal acreage.</strong> Deeds, surveys and the acreage an agency or insurer uses for a program can differ from a measured area. Ask the office that sets the figure you need.</li>
+    <li><strong>It keeps nothing.</strong> Close the page and the field is gone. Copy the corners into box 2 to keep them as text.</li>
+  </ul>
+  <h2>How the area is worked out</h2>
+  <p>A rectangle is length × width, a triangle uses Heron's formula from its three sides, and a circle is π × radius², times the share of a full turn for a part-circle pivot. Square feet ÷ 43,560 = acres; square metres ÷ 10,000 = hectares; 1 acre = 0.4047 ha and 1 ha = 2.4711 acres.</p>
+</section>

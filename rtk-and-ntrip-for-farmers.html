@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTK and NTRIP for Farmers, Explained in Plain Words (2026)</title>
+<meta name="description" content="What RTK fix and float mean, what an NTRIP caster, mountpoint and port are, where US farmers get corrections, and how far from a base station is too far.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://coderalert0.github.io/acreline-site/rtk-and-ntrip-for-farmers.html">
+<link rel="alternate" type="text/markdown" href="rtk-and-ntrip-for-farmers.md">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b140e" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6845326436">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Acreline">
+<meta property="og:title" content="RTK and NTRIP for Farmers, Explained in Plain Words (2026)">
+<meta property="og:description" content="What RTK fix and float mean, what an NTRIP caster, mountpoint and port are, where US farmers get corrections, and how far from a base station is too far.">
+<meta property="og:url" content="https://coderalert0.github.io/acreline-site/rtk-and-ntrip-for-farmers.html">
+<meta property="og:image" content="https://coderalert0.github.io/acreline-site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Acreline, tractor GPS guidance for iPhone and iPad: straight passes, less overlap">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RTK and NTRIP for farmers, explained", "description": "What RTK fix and float mean, what an NTRIP caster, mountpoint and port are, where US farmers get corrections, and how far from a base station is too far.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "mainEntityOfPage": "https://coderalert0.github.io/acreline-site/rtk-and-ntrip-for-farmers.html", "image": "https://coderalert0.github.io/acreline-site/img/og.png", "author": {"@type": "Organization", "name": "Acreline", "url": "https://coderalert0.github.io/acreline-site/", "logo": "https://coderalert0.github.io/acreline-site/img/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Acreline", "url": "https://coderalert0.github.io/acreline-site/", "logo": "https://coderalert0.github.io/acreline-site/img/icon-512.png"}, "inLanguage": "en-US", "citation": ["https://igs.bkg.bund.de/ntrip/about", "https://docs.emlid.com/reachrs4/rtk-quickstart/reachrs4-as-rover/rtk-over-ntrip-service/", "https://geodesy.noaa.gov/PUBS_LIB/NGSRealTimeUserGuidelines.v2.1.pdf", "https://geodesy.noaa.gov/CORS/cors_faqs.shtml", "https://ncgs.state.nc.us/pages/CORS-and-GNSS.htm", "http://rtk2go.com/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coderalert0.github.io/acreline-site/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coderalert0.github.io/acreline-site/#guides"}, {"@type": "ListItem", "position": 3, "name": "RTK and NTRIP explained", "item": "https://coderalert0.github.io/acreline-site/rtk-and-ntrip-for-farmers.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need internet in the field for RTK?", "acceptedAnswer": {"@type": "Answer", "text": "For NTRIP, yes: the corrections come over the internet, usually through the phone's cellular data. A receiver getting corrections from your own base by radio doesn't need internet. Guidance itself (lines, lightbar, records) works offline in Acreline."}}, {"@type": "Question", "name": "What's the difference between RTK fix and float?", "acceptedAnswer": {"@type": "Answer", "text": "Fix is the centimetre-level solution. Float means corrections are arriving but the receiver hasn't resolved its solution, so the position can be off by anything from a few centimetres to about a metre. Check sky view, the distance to the base, and that corrections are arriving."}}, {"@type": "Question", "name": "What port do NTRIP casters use?", "acceptedAnswer": {"@type": "Answer", "text": "Usually 2101, but use whatever your provider gives you. If your provider offers a secure connection, turn on Secure connection (TLS) in Acreline."}}, {"@type": "Question", "name": "Is RTK2go free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. RTK2go describes itself as a free community caster. You need a valid email address as your user name, and the quality of each base depends on whoever runs it."}}, {"@type": "Question", "name": "Does a phone's own GPS do RTK?", "acceptedAnswer": {"@type": "Answer", "text": "Not in Acreline. A phone's GPS is good to about 10 feet, which is fine for spreading, mowing and wide-boom pasture spraying. For row work you need an RTK receiver."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="34" height="34"><span>Acreline</span></a>
+    <nav class="nav" aria-label="Site">
+      <a class="hide-sm" href="./#how">Features</a><a class="hide-sm" href="./#accuracy">Accuracy</a><a class="hide-sm" href="./#tools">Free tools</a><a class="hide-sm" href="./#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+      <a class="nav-cta" href="https://apps.apple.com/us/app/id6845326436">Get the app</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="guide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <a href="./#guides">Guides</a> <span aria-hidden="true">/</span> <span>RTK and NTRIP explained</span></nav>
+<article>
+<h1>RTK and NTRIP for farmers, explained</h1>
+<p class="updated">Checked against its sources on <time datetime="2026-12-18">December 18, 2026</time></p>
+<div class="answer"><h2>Short answer</h2><p>RTK gives centimetre-level positions by correcting your GPS receiver with data from a base station at a known spot. NTRIP is how those corrections reach the receiver over the internet: you enter a caster&#x27;s address and port, a mountpoint (the name of one correction stream), and a user name and password. Many states run a real-time network, some free and some paid; RTK2go is a free community caster. The farther the base, the larger the error, so pick the nearest mountpoint.</p></div>
+<nav class="toc" aria-label="On this page"><p class="foot-title">On this page</p><ul><li><a href="#what-rtk-does">What RTK does</a></li><li><a href="#what-ntrip-is">What NTRIP is</a></li><li><a href="#where-us-farmers-get-corrections">Where US farmers get corrections</a></li><li><a href="#how-far-from-the-base-is-too-far">How far from the base is too far</a></li><li><a href="#setting-up-corrections-in-acreline">Setting up corrections in Acreline</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ul></nav>
+<h2 id="what-rtk-does">What RTK does</h2>
+<p>A GPS receiver working on its own is off by a metre or more, and a phone by more than that. RTK (real-time kinematic) positioning fixes most of that error by comparing your receiver's satellite measurements with those of a <strong>base station</strong> whose position is known, a few miles away, every second. Both receivers see nearly the same errors, so the differences cancel and the receiver can work out its position to about a centimetre.</p>
+<p>Receivers report how far they got. Emlid's documentation describes the three states most receivers use:</p>
+<ul>
+<li><strong>Single:</strong> no corrections are being applied; accuracy is typically several metres.</li>
+<li><strong>Float:</strong> corrections are arriving but the receiver hasn't resolved its solution yet; accuracy is usually between a few centimetres and about a metre.</li>
+<li><strong>Fix:</strong> centimetre-level. This is what row work needs.</li>
+</ul>
+<p>A receiver normally starts at Single, goes to Float when corrections arrive, and reaches Fix after a short while with a clear view of the sky. Trees, buildings and the cab roof can knock it back to Float.</p>
+<h2 id="what-ntrip-is">What NTRIP is</h2>
+<p>NTRIP stands for "Networked Transport of RTCM via Internet Protocol". It's the RTCM standard for sending correction data over the internet: version 1.0 became an RTCM standard in 2004, and version 2.0, completed in 2009, is described by Germany's BKG as fully downward compatible with 1.0. There are three parts:</p>
+<ul>
+<li>The <strong>caster</strong> is the server: an address such as <code>rtk2go.com</code> and a <strong>port</strong>, usually 2101.</li>
+<li>A <strong>mountpoint</strong> is the name of one correction stream on that caster, usually one base station or one network solution. A caster can carry hundreds; its <strong>source table</strong> lists them with their locations.</li>
+<li>Your <strong>NTRIP client</strong> (in the receiver, its app, or an app like Acreline) logs in with a <strong>user name and password</strong> and passes the corrections to the receiver.</li>
+</ul>
+<p>The corrections themselves are in <strong>RTCM 3</strong> messages. Network services that compute corrections for where you are (often called VRS) need your position first, so the client sends it to the caster every few seconds as an NMEA "GGA" sentence. That's the "send my position" switch you'll see in setup screens.</p>
+<h2 id="where-us-farmers-get-corrections">Where US farmers get corrections</h2>
+<ul>
+<li><strong>A state real-time network.</strong> Many states run one, often through the department of transportation. NOAA's National Geodetic Survey doesn't stream corrections itself (its CORS network is for post-processing), but its CORS FAQ lists public real-time networks run by its partners, state by state; NGS notes the list was last checked in May 2023. Terms differ: North Carolina, for example, charges a $500 one-time access cost for a port on its network.</li>
+<li><strong>A dealer, co-op or commercial network</strong>, usually a yearly subscription.</li>
+<li><strong>RTK2go</strong>, a free community caster at <code>rtk2go.com</code>, port 2101, where people share their own base stations. Its rules require a valid email address as your NTRIP user name. Its bases are run by volunteers, so check how far away a mountpoint is and whether its corrections arrive before you rely on it.</li>
+<li><strong>Your own base</strong>: a second RTK receiver on a fixed spot on the farm, sending corrections to RTK2go or directly to your rover.</li>
+</ul>
+<h2 id="how-far-from-the-base-is-too-far">How far from the base is too far</h2>
+<p>The error grows with distance from the base. NGS's guidelines for single-base RTK note that most manufacturers specify an extra 1 part per million: about 1 mm for every kilometre between base and rover, on top of the receiver's own error. For survey work NGS recommends keeping single-base distances short (20 km, 12 miles, or less) so that the atmosphere is about the same over both receivers. Network (VRS) services model the atmosphere across several bases, which is why they ask for your position.</p>
+<p>For guidance, that means: pick the nearest mountpoint, and expect fixes to take longer and passes to drift more as the base gets farther away. Acreline warns when the base it's receiving is more than about 30 miles (50 km) away.</p>
+<h2 id="setting-up-corrections-in-acreline">Setting up corrections in Acreline</h2>
+<p>Acreline Pro connects to an RTK receiver over Bluetooth LE or Wi-Fi and runs the NTRIP client itself, relaying the corrections to the receiver over the same connection:</p>
+<ol>
+<li>Open <strong>Receiver</strong>, choose your receiver, and connect it.</li>
+<li>Turn on <strong>Use RTK corrections (NTRIP)</strong> and enter the caster, port, user name and password from your provider.</li>
+<li>Tap <strong>List mountpoints (nearest first)</strong>, pick one, and turn on <strong>Send my position (network/VRS)</strong> if your provider needs it (Acreline turns it on for mountpoints whose listing asks for it).</li>
+<li>Watch the corrections line: Acreline checks every correction message as it passes (a damaged one is counted), shows which satellite systems the corrections cover and how far away the base is, and the fix badge shows what the receiver reports: GPS, DGPS, RTK float or RTK fixed.</li>
+</ol>
+<p>Receivers that get their corrections from their own app (Emlid Flow, Bad Elf's app) don't need Acreline's NTRIP client at all: see the receiver pages below. Acreline doesn't sell corrections.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="do-i-need-internet-in-the-field-for-rtk">Do I need internet in the field for RTK?</h3>
+<p>For NTRIP, yes: the corrections come over the internet, usually through the phone's cellular data. A receiver getting corrections from your own base by radio doesn't need internet. Guidance itself (lines, lightbar, records) works offline in Acreline.</p>
+<h3 id="whats-the-difference-between-rtk-fix-and-float">What's the difference between RTK fix and float?</h3>
+<p>Fix is the centimetre-level solution. Float means corrections are arriving but the receiver hasn't resolved its solution, so the position can be off by anything from a few centimetres to about a metre. Check sky view, the distance to the base, and that corrections are arriving.</p>
+<h3 id="what-port-do-ntrip-casters-use">What port do NTRIP casters use?</h3>
+<p>Usually 2101, but use whatever your provider gives you. If your provider offers a secure connection, turn on Secure connection (TLS) in Acreline.</p>
+<h3 id="is-rtk2go-free">Is RTK2go free?</h3>
+<p>Yes. RTK2go describes itself as a free community caster. You need a valid email address as your user name, and the quality of each base depends on whoever runs it.</p>
+<h3 id="does-a-phones-own-gps-do-rtk">Does a phone's own GPS do RTK?</h3>
+<p>Not in Acreline. A phone's GPS is good to about 10 feet, which is fine for spreading, mowing and wide-boom pasture spraying. For row work you need an RTK receiver.</p>
+<aside class="app-cta">
+  <div><h2>Guidance on the phone you already have</h2><p>A-B and curve lines, a lightbar, worked ground and overlap, and spray records. Free for jobs up to 5 acres, no account.</p></div>
+  <a class="badge" href="https://apps.apple.com/us/app/id6845326436"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+</aside>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://igs.bkg.bund.de/ntrip/about" rel="noopener">BKG: About Ntrip (Networked Transport of RTCM via Internet Protocol)</a></li><li><a href="https://docs.emlid.com/reachrs4/rtk-quickstart/reachrs4-as-rover/rtk-over-ntrip-service/" rel="noopener">Emlid: How to set up RTK over NTRIP service (Reach RS4): mountpoints, port 2101, Single, Float and Fix</a></li><li><a href="https://geodesy.noaa.gov/PUBS_LIB/NGSRealTimeUserGuidelines.v2.1.pdf" rel="noopener">NOAA NGS: User Guidelines for Single Base Real Time GNSS Positioning, version 2.1 (2011)</a></li><li><a href="https://geodesy.noaa.gov/CORS/cors_faqs.shtml" rel="noopener">NOAA NGS: CORS frequently asked questions (real-time networks by state)</a></li><li><a href="https://ncgs.state.nc.us/pages/CORS-and-GNSS.htm" rel="noopener">North Carolina Geodetic Survey: CORS and the NC GNSS Real Time Network</a></li><li><a href="http://rtk2go.com/" rel="noopener">RTK2go: the free community NTRIP caster</a></li></ul><p class="muted">Guides summarize public sources. Check the rules that apply to you.</p></section>
+<section class="related"><h2>Related guides</h2><ul><li><a href="emlid-reach-with-acreline.html">Using an Emlid Reach with Acreline</a></li><li><a href="u-blox-zed-f9p-with-acreline.html">Using a u-blox ZED-F9P receiver with Acreline</a></li><li><a href="bad-elf-and-apple-certified-receivers.html">Bad Elf and other Apple-certified receivers with Acreline</a></li><li><a href="sprayer-calibration-calculator.html">Sprayer calibration and swath calculator</a></li></ul></section>
+</article>
+</div>
+</main>
+<footer>
+  <div class="in">
+    <div class="foot-about">
+      <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28"><span>Acreline</span></a>
+      <p>Tractor GPS guidance for iPhone and iPad.</p>
+      <p>© 2026 Acreline. Acreline is a guidance aid: the driver stays in charge of the machine. Spray records are kept for you to check against the rules that apply to you. Acreline isn't affiliated with Apple, John Deere, Climate FieldView or the USDA.</p>
+    </div>
+    <nav aria-label="Free tools and guides"><p class="foot-title">Free tools and guides</p><a href="acreage-calculator.html">Acreage calculator</a><a href="sprayer-calibration-calculator.html">Sprayer calculator</a><a href="rtk-and-ntrip-for-farmers.html">RTK and NTRIP explained</a><a href="emlid-reach-with-acreline.html">Emlid Reach setup</a><a href="u-blox-zed-f9p-with-acreline.html">u-blox ZED-F9P setup</a><a href="bad-elf-and-apple-certified-receivers.html">Bad Elf and certified receivers</a></nav>
+    <nav aria-label="App"><p class="foot-title">App</p><a href="https://apps.apple.com/us/app/id6845326436">App Store</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="llms.txt">llms.txt</a></nav>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
